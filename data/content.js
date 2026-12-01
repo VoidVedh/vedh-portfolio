@@ -14,11 +14,12 @@ const PORTFOLIO_PROFILES = {
     shortName: "Vedh",
     initials: "VN",
     tagline: "Computer Science & Engineering student at ITM Kharghar, interested in cybersecurity, cloud infrastructure, and data science.",
-    avatar: "assets/profile/vedh.jpg",
-    avatarFallback: "assets/profile/vedh.webp",
+    avatar: "assets/profile/vedh-p5.webp",
+    avatarFallback: "assets/profile/vedh-p5.png",
+    realPhoto: "assets/profile/vedh.jpg",
     location: "Ghansoli, Navi Mumbai, India",
     email: "vedh1440@gmail.com",
-    resumeUrl: "assets/resume.pdf",
+    roleTitle: "COMPUTER ENGINEER",
     statusBadge: "Open to internships",
     socials: [
       { name: "GitHub", url: "https://github.com/VoidVedh", icon: "github" },
@@ -60,7 +61,7 @@ const PORTFOLIO_PROFILES = {
       {
         id: "sportxtreme",
         title: "SportXtreme Events Platform",
-        role: "Frontend Developer (Freelance / Client)",
+        role: "Client / Startup",
         category: "web",
         badge: "Live Startup",
         description: "Built for a friend's sports startup: a modern event management web platform for listing tournaments, leagues, marathons, and school championships, featuring online registration and an admin dashboard.",
@@ -74,6 +75,21 @@ const PORTFOLIO_PROFILES = {
           { label: "Live Site", url: "https://sportxtreme-events.vercel.app" },
           { label: "GitHub", url: "https://github.com/VoidVedh/sportxtreme-events" }
         ]
+      },
+      {
+        id: "right-raise-sih",
+        title: "Right Raise — Faculty Career Advancement",
+        role: "Team Right Raise · SIH 2024",
+        category: "web",
+        badge: "SIH 2024 · PS 1613",
+        description: "Smart India Hackathon 2024 (Smart Education, Problem Statement 1613) software solution concept for automating merit-based career advancement evaluations for higher education faculty.",
+        highlights: [
+          "Full-stack architecture designed with React.js, Node.js, Express.js, WebSockets, and MongoDB",
+          "Automated document parsing and objective evaluation pipeline using Python, OCR, PyPDF2, TensorFlow, and Hugging Face Transformers",
+          "Addressed scattered faculty records, administrative delays, and evaluation subjectivity with standardized criteria"
+        ],
+        tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Python", "OCR / NLP"],
+        links: []
       },
       {
         id: "networks-lab",

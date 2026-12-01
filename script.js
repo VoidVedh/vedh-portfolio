@@ -1,482 +1,676 @@
 /**
  * script.js
  * --------------------------------------------------------------------------
- * Editorial Portfolio Engine — Vedh Jayesh Naik
- * - View Transitions API Integration
- * - Web Audio API Interactive Sound Player ("Current song on repeat")
- * - Project Filter & Dynamic Rendering
- * - Theme Switcher & Accessibility Focus Management
+ * VEDH — Persona 5 2D Game UI Portfolio Engine
+ * - Full-bleed interactive Main Menu with arrow-key + pointer navigation
+ * - Native <dialog> modal sub-screens with View Transitions API & focus routing
+ * - Synthesized Web Audio retro game UI sound effects (hover, confirm, back)
+ * - Accessible Contact form with :user-invalid + synchronized ARIA validation
  * --------------------------------------------------------------------------
  */
 
 (function () {
   'use strict';
 
+  const profile = typeof PORTFOLIO_PROFILES !== 'undefined' ? PORTFOLIO_PROFILES.vedh : null;
+  if (!profile) return;
+
+  // DOM References
+  const stageEl = document.getElementById('p5-main');
+  const menuBtns = Array.from(document.querySelectorAll('.p5-menu-btn'));
+  const cornerBadges = Array.from(document.querySelectorAll('.p5-corner-badge'));
+  const dialogEl = document.getElementById('p5-panel-dialog');
+  const backBtn = document.getElementById('p5-back-btn');
+  const subTabs = Array.from(document.querySelectorAll('.p5-subtab'));
+  const views = Array.from(document.querySelectorAll('.p5-view'));
+  const sfxToggleBtn = document.getElementById('p5-sfx-toggle');
+  const toastEl = document.getElementById('p5-toast');
+  const srAnnouncer = document.getElementById('p5-sr-announcer');
+
+  // Content Mounts
+  const projectsGrid = document.getElementById('p5-projects-grid');
+  const filterRow = document.getElementById('p5-project-filters');
+  const skillGroupsEl = document.getElementById('p5-skill-groups');
+  const learningListEl = document.getElementById('p5-learning-list');
+  const aboutTaglineEl = document.getElementById('p5-about-tagline');
+  const aboutPhotoEl = document.getElementById('p5-about-photo');
+  const photoToggleBtn = document.getElementById('p5-photo-toggle');
+  const statusPillEl = document.getElementById('p5-status-pill');
+  const confidantNameEl = document.getElementById('p5-confidant-name');
+  const confidantLocEl = document.getElementById('p5-confidant-loc');
+  const aboutSocialsEl = document.getElementById('p5-about-socials');
+  const introCopyEl = document.getElementById('p5-intro-copy');
+  const eduListEl = document.getElementById('p5-edu-list');
+  const quotesRowEl = document.getElementById('p5-quotes-row');
+  const contactEmailEl = document.getElementById('p5-contact-email');
+  const copyEmailBtn = document.getElementById('p5-copy-email');
+  const contactSocialsEl = document.getElementById('p5-contact-socials');
+  const contactForm = document.getElementById('p5-contact-form');
+  const formStatusEl = document.getElementById('p5-form-status');
+
   // State
-  const currentProfileId = 'vedh';
   let currentFilter = 'all';
-  let isPlayingAudio = false;
+  let activeSubView = null;
+  let showingRealPhoto = false;
+  let sfxEnabled = true;
   let audioCtx = null;
-  let masterGain = null;
-  let audioTimer = null;
-  let currentStep = 0;
-
-  // DOM Elements Cache
-  const themeToggleBtn = document.getElementById('theme-toggle');
-  const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-  const navLinksList = document.getElementById('nav-links');
-  const brandNameEl = document.getElementById('brand-name');
-  const brandMonogramEl = document.getElementById('brand-monogram');
-  const heroTaglineEl = document.getElementById('hero-tagline');
-  const introContainerEl = document.getElementById('intro-paragraphs');
-  const portraitImgEl = document.getElementById('portrait-img');
-  const portraitNameEl = document.getElementById('portrait-name');
-  const portraitLocationEl = document.getElementById('portrait-location');
-  const statusBadgeEl = document.getElementById('status-badge-text');
-  const socialLinksRowEl = document.getElementById('social-links-row');
-  const quotesGridEl = document.getElementById('quotes-grid');
-  const projectsGridEl = document.getElementById('projects-grid');
-  const resumeDownloadBtn = document.getElementById('resume-download-btn');
-  const experienceTimelineEl = document.getElementById('experience-timeline');
-  const educationGridEl = document.getElementById('education-grid');
-  const mediaGridEl = document.getElementById('media-grid');
-  const contactLeadEl = document.getElementById('contact-lead');
-  const contactEmailDisplay = document.getElementById('contact-email-display');
-  const copyEmailBtn = document.getElementById('copy-email-btn');
-  const contactForm = document.getElementById('contact-form');
-  const contactFormStatus = document.getElementById('form-status');
-  const toastNotice = document.getElementById('toast-notice');
-
-  // Music Widget Elements
-  const songTitleEl = document.getElementById('song-title');
-  const songArtistEl = document.getElementById('song-artist');
-  const spotifyLinkEl = document.getElementById('spotify-link');
-  const playPauseBtn = document.getElementById('play-pause-btn');
-  const playIcon = document.getElementById('play-icon');
-  const pauseIcon = document.getElementById('pause-icon');
-  const vinylRecord = document.getElementById('vinyl-record');
-  const equalizerWave = document.getElementById('equalizer-wave');
+  let toastTimer = null;
 
   // =========================================================================
-  // Theme Management
+  // Synthesized Persona 5-Style UI Sound Effects (Zero external audio files)
   // =========================================================================
-  function initTheme() {
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
-    applyTheme(initialTheme);
-
-    if (themeToggleBtn) {
-      themeToggleBtn.addEventListener('click', () => {
-        const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        applyTheme(newTheme);
-      });
-    }
-
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-      if (!localStorage.getItem('theme')) {
-        applyTheme(e.matches ? 'dark' : 'light');
+  function getAudioCtx() {
+    if (!sfxEnabled) return null;
+    try {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
       }
-    });
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    } catch {
+      return null;
+    }
   }
 
-  function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
-    const themeIcon = document.getElementById('theme-toggle-icon');
-    if (themeIcon) {
-      themeIcon.innerHTML = theme === 'dark'
-        ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`
-        : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+  function playSfx(type) {
+    if (!sfxEnabled) return;
+    // Only synthesize after user gesture so browsers never warn
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const gain = ctx.createGain();
+    gain.connect(ctx.destination);
+
+    if (type === 'hover') {
+      const osc = ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(760, now + 0.045);
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(gain);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    } else if (type === 'confirm') {
+      [587.33, 880].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        osc.type = 'sawtooth';
+        const g = ctx.createGain();
+        const t = now + idx * 0.04;
+        osc.frequency.setValueAtTime(freq, t);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.18, t + 0.09);
+        g.gain.setValueAtTime(0.055, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.12);
+      });
+    } else if (type === 'back') {
+      const osc = ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(440, now);
+      osc.frequency.exponentialRampToValueAtTime(210, now + 0.08);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      osc.connect(gain);
+      osc.start(now);
+      osc.stop(now + 0.095);
     }
   }
 
   // =========================================================================
-  // Profile Rendering (Vedh only — no switching)
+  // Escape HTML Utility (Strict XSS Protection)
   // =========================================================================
-  function setProfile(profileId, skipTransition = false) {
-    if (!PORTFOLIO_PROFILES[profileId]) return;
-
-    if (!document.startViewTransition || skipTransition) {
-      applyProfileData(profileId);
-      return;
-    }
-
-    const transition = document.startViewTransition(() => {
-      applyProfileData(profileId);
-    });
-
-    transition.finished.finally(() => {
-      document.getElementById('main-content')?.focus();
-    });
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
-  function applyProfileData(profileId) {
-    const profile = PORTFOLIO_PROFILES[profileId];
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove('is-visible');
+    }, 2400);
+  }
 
-    // Update Brand & Monogram
-    if (brandNameEl) brandNameEl.textContent = profile.name;
-    if (brandMonogramEl) brandMonogramEl.textContent = profile.initials;
-    document.title = `${profile.name} — Personal Portfolio`;
+  // =========================================================================
+  // Render Portfolio Data into Persona 5 Sub-Screens
+  // =========================================================================
+  function renderProjects(filter = 'all') {
+    if (!projectsGrid) return;
+    const list = filter === 'all'
+      ? profile.projects
+      : profile.projects.filter((p) => p.category === filter);
 
-    // Hero Tagline
-    if (heroTaglineEl) heroTaglineEl.textContent = profile.tagline;
+    projectsGrid.innerHTML = list.map((p) => {
+      const linksHtml = p.links && p.links.length
+        ? p.links.map((l) => `
+            <a href="${esc(l.url)}" class="p5-card-link" target="_blank" rel="noopener noreferrer">
+              <span>${esc(l.label)}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          `).join('')
+        : '<span class="p5-card-no-link">ACADEMIC / LAB ARCHIVE</span>';
 
-    // Intro Paragraphs
-    if (introContainerEl) {
-      introContainerEl.innerHTML = profile.intro.paragraphs
-        .map(p => `<p class="intro-paragraph">${p}</p>`)
+      return `
+        <article class="p5-project-card">
+          <div>
+            <div class="p5-card-badges">
+              <span class="p5-role-tag">${esc(p.role)}</span>
+              <span class="p5-status-tag">${esc(p.badge)}</span>
+            </div>
+            <h2 class="p5-project-title">${esc(p.title)}</h2>
+            <p class="p5-project-desc">${esc(p.description)}</p>
+            <ul class="p5-project-bullets">
+              ${p.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}
+            </ul>
+          </div>
+          <div>
+            <div class="p5-tech-list">
+              ${p.tech.map((t) => `<span class="p5-tech-chip">${esc(t)}</span>`).join('')}
+            </div>
+            <div class="p5-card-links">${linksHtml}</div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function renderSkills() {
+    if (skillGroupsEl) {
+      skillGroupsEl.innerHTML = profile.skills.map((group) => `
+        <article class="p5-skill-box">
+          <h3 class="p5-skill-group-title">${esc(group.title)}</h3>
+          <div class="p5-skill-pills">
+            ${group.items.map((item) => `<span class="p5-skill-pill">${esc(item)}</span>`).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    if (learningListEl) {
+      learningListEl.innerHTML = profile.learning.map((item) => `
+        <article class="p5-learning-card">
+          <span class="p5-learning-tag">${esc(item.tag)}</span>
+          <h3 class="p5-learning-title">${esc(item.title)}</h3>
+          <p class="p5-learning-desc">${esc(item.summary)}</p>
+        </article>
+      `).join('');
+    }
+  }
+
+  function renderSocialButtons(targetEl) {
+    if (!targetEl) return;
+    targetEl.innerHTML = profile.socials.map((s) => {
+      const isMail = s.url.startsWith('mailto:');
+      return `
+        <a
+          href="${esc(s.url)}"
+          class="p5-social-btn"
+          ${isMail ? '' : 'target="_blank" rel="noopener noreferrer"'}
+        >
+          <span>${esc(s.name)}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      `;
+    }).join('');
+  }
+
+  function renderAboutAndContact() {
+    if (aboutTaglineEl) aboutTaglineEl.textContent = profile.tagline;
+    if (statusPillEl) statusPillEl.textContent = profile.statusBadge.toUpperCase();
+    if (confidantNameEl) confidantNameEl.textContent = profile.name.toUpperCase();
+    if (confidantLocEl) confidantLocEl.textContent = profile.location;
+    if (contactEmailEl) contactEmailEl.textContent = profile.email;
+
+    renderSocialButtons(aboutSocialsEl);
+    renderSocialButtons(contactSocialsEl);
+
+    if (introCopyEl) {
+      introCopyEl.innerHTML = profile.intro.paragraphs
+        .map((p) => `<p>${esc(p)}</p>`)
         .join('');
     }
 
-    // Portrait & Meta
-    if (portraitImgEl) {
-      portraitImgEl.src = profile.avatar;
-      portraitImgEl.alt = `${profile.name} portrait`;
-      portraitImgEl.onerror = () => {
-        portraitImgEl.src = profile.avatarFallback;
-      };
-    }
-    if (portraitNameEl) portraitNameEl.textContent = profile.name;
-    if (portraitLocationEl) {
-      portraitLocationEl.innerHTML = `
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <span>${profile.location}</span>
-      `;
-    }
-    if (statusBadgeEl) statusBadgeEl.textContent = profile.statusBadge;
-
-    // Socials
-    if (socialLinksRowEl) {
-      socialLinksRowEl.innerHTML = profile.socials
-        .map(soc => `
-          <a href="${soc.url}" class="social-link-btn" target="_blank" rel="noopener noreferrer" aria-label="${soc.name}">
-            <span>${soc.name}</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-          </a>
-        `).join('');
-    }
-
-    // Quotes
-    if (quotesGridEl) {
-      quotesGridEl.innerHTML = profile.quotes.map(q => `
-        <div class="quote-card">
-          <div class="quote-mark">“</div>
-          <p class="quote-text">${q.text}</p>
-          <div class="quote-author">${q.author}</div>
-        </div>
+    if (eduListEl) {
+      eduListEl.innerHTML = profile.education.map((edu) => `
+        <article class="p5-edu-item">
+          <div class="p5-edu-head">
+            <h3 class="p5-edu-degree">${esc(edu.degree)}</h3>
+            <span class="p5-edu-period">${esc(edu.period)}</span>
+          </div>
+          <div class="p5-edu-school">${esc(edu.institution)}</div>
+          <p class="p5-edu-notes">${esc(edu.notes)}</p>
+        </article>
       `).join('');
     }
 
-    // Projects
-    renderProjects(profile.projects, currentFilter);
+    if (quotesRowEl) {
+      quotesRowEl.innerHTML = profile.quotes.map((q) => `
+        <blockquote class="p5-quote-card">
+          <p class="p5-quote-text">“${esc(q.text)}”</p>
+          <footer class="p5-quote-author">— ${esc(q.author)}</footer>
+        </blockquote>
+      `).join('');
+    }
+  }
 
-    // Resume
-    if (resumeDownloadBtn) {
-      resumeDownloadBtn.href = profile.resumeUrl;
-      resumeDownloadBtn.textContent = profile.id === 'vedh' ? 'Download Full Resume (PDF)' : 'View Full Curriculum Vitae';
-      if (profile.id === 'vedh') {
-        resumeDownloadBtn.setAttribute('download', 'Vedh_Naik_Resume.pdf');
+  // =========================================================================
+  // Main Menu Focus & Highlight State
+  // =========================================================================
+  function setFocusedMenu(viewName, playSound = false) {
+    menuBtns.forEach((btn) => {
+      btn.classList.toggle('is-focused', btn.dataset.view === viewName);
+    });
+    if (stageEl) {
+      stageEl.setAttribute('data-hover-menu', viewName);
+    }
+    if (playSound) playSfx('hover');
+  }
+
+  // =========================================================================
+  // Sub-Screen Modal Opening, Switching & View Transitions
+  // =========================================================================
+  function applySubViewDOM(viewName) {
+    activeSubView = viewName;
+    document.body.setAttribute('data-active-view', viewName);
+
+    views.forEach((v) => {
+      const match = v.dataset.panel === viewName;
+      v.hidden = !match;
+    });
+
+    subTabs.forEach((tab) => {
+      const match = tab.dataset.subview === viewName;
+      tab.classList.toggle('is-active', match);
+      tab.setAttribute('aria-current', match ? 'page' : 'false');
+    });
+
+    if (dialogEl) {
+      dialogEl.setAttribute('aria-labelledby', `p5-panel-heading-${viewName}`);
+    }
+
+    const panelBody = document.getElementById('p5-panel-body');
+    if (panelBody) panelBody.scrollTop = 0;
+
+    if (window.location.hash !== `#${viewName}`) {
+      history.replaceState(null, '', `#${viewName}`);
+    }
+  }
+
+  function focusActiveHeading(viewName) {
+    const heading = document.getElementById(`p5-panel-heading-${viewName}`);
+    if (heading) heading.focus();
+  }
+
+  function openSubView(viewName, { silent = false } = {}) {
+    if (!['projects', 'skills', 'about', 'contact'].includes(viewName)) return;
+    if (!silent) playSfx('confirm');
+    setFocusedMenu(viewName, false);
+
+    const runUpdate = () => {
+      applySubViewDOM(viewName);
+      if (dialogEl && !dialogEl.open) {
+        dialogEl.showModal();
+      }
+    };
+
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      runUpdate();
+      focusActiveHeading(viewName);
+      return;
+    }
+
+    const transition = document.startViewTransition(runUpdate);
+    transition.finished.finally(() => {
+      focusActiveHeading(viewName);
+    });
+  }
+
+  function closeSubView() {
+    if (!dialogEl || !dialogEl.open) return;
+    playSfx('back');
+
+    const finishClose = () => {
+      dialogEl.close();
+      activeSubView = null;
+      document.body.setAttribute('data-active-view', 'home');
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    };
+
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finishClose();
+      return;
+    }
+    document.startViewTransition(finishClose);
+  }
+
+  // =========================================================================
+  // Accessible Contact Form Validation (Modern Web Guidance)
+  // =========================================================================
+  function initContactValidation() {
+    if (!contactForm) return;
+    const fields = Array.from(contactForm.querySelectorAll('input, textarea'));
+    const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
+    const dirtyState = new WeakMap();
+    const flagged = new WeakSet();
+    const announced = new WeakSet();
+    let announceTimer = null;
+    let announcedField = null;
+
+    const linkError = (el, shown) => {
+      const errorId = el.dataset.error;
+      if (!errorId) return;
+      const ids = (el.getAttribute('aria-describedby') || '')
+        .split(/\s+/)
+        .filter((id) => id && id !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+      else el.removeAttribute('aria-describedby');
+    };
+
+    const spokenText = (node) => {
+      const copy = node.cloneNode(true);
+      copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+      copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => {
+        n.replaceWith(`${n.getAttribute('aria-label')}: `);
+      });
+      return copy.textContent.replace(/\s+/g, ' ').trim();
+    };
+
+    const announceError = (el) => {
+      if (!srAnnouncer) return;
+      const errNode = document.getElementById(el.dataset.error);
+      if (!errNode) return;
+      const label = el.labels?.[0] ? `${spokenText(el.labels[0])}: ` : '';
+      clearTimeout(announceTimer);
+      srAnnouncer.textContent = '';
+      announcedField = el;
+      announceTimer = setTimeout(() => {
+        srAnnouncer.textContent = label + spokenText(errNode);
+      }, 450);
+    };
+
+    const syncFieldAria = (el, announce = false) => {
+      if (!el.matches?.('input, textarea')) return;
+      const isInvalid = supportsUserInvalid
+        ? el.matches(':user-invalid')
+        : el.classList.contains('user-invalid-fallback');
+
+      if (isInvalid) {
+        if (announce && !announced.has(el)) {
+          announceError(el);
+          announced.add(el);
+        }
+        el.setAttribute('aria-invalid', 'true');
+        linkError(el, true);
+        flagged.add(el);
+      } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+        el.setAttribute('aria-invalid', 'false');
+        linkError(el, false);
+        flagged.delete(el);
+        announced.delete(el);
+        if (announcedField === el && srAnnouncer) {
+          clearTimeout(announceTimer);
+          srAnnouncer.textContent = '';
+        }
+      }
+    };
+
+    const updateFallback = (el) => {
+      const valid = el.validity.valid;
+      el.classList.toggle('user-invalid-fallback', !valid);
+      el.classList.toggle('user-valid-fallback', valid);
+      syncFieldAria(el, !valid);
+    };
+
+    // Start all fields cleanly at aria-invalid="false"
+    fields.forEach((el) => el.setAttribute('aria-invalid', 'false'));
+
+    contactForm.addEventListener('blur', (e) => {
+      const el = e.target;
+      if (!el.matches?.('input, textarea')) return;
+      if (!supportsUserInvalid) {
+        const state = dirtyState.get(el) || { interacted: false, blurred: false };
+        state.blurred = true;
+        dirtyState.set(el, state);
+        if (state.interacted) updateFallback(el);
       } else {
-        resumeDownloadBtn.removeAttribute('download');
+        syncFieldAria(el, true);
       }
-    }
+    }, true);
 
-    // Technical Skills (rendered in the left resume column)
-    if (experienceTimelineEl) {
-      experienceTimelineEl.innerHTML = profile.skills.map(group => `
-        <article class="timeline-item">
-          <div class="timeline-header">
-            <h3 class="timeline-role">${group.title}</h3>
-          </div>
-          <div class="project-tech-row" style="margin-top: 0.5rem;">
-            ${group.items.map(item => `<span class="tech-tag">${item}</span>`).join('')}
-          </div>
-        </article>
-      `).join('');
-    }
-
-    if (educationGridEl) {
-      educationGridEl.innerHTML = profile.education.map(edu => `
-        <div class="education-card">
-          <h3 class="edu-degree">${edu.degree}</h3>
-          <div class="edu-school">${edu.institution}</div>
-          <div class="edu-period">${edu.period}</div>
-          <p class="edu-notes">${edu.notes}</p>
-        </div>
-      `).join('');
-    }
-
-    // Currently Learning
-    if (mediaGridEl) {
-      mediaGridEl.innerHTML = profile.learning.map(item => `
-        <article class="media-card">
-          <div class="media-meta-row">
-            <span class="media-tag">${item.tag}</span>
-          </div>
-          <h3 class="media-title">${item.title}</h3>
-          <p class="media-summary">${item.summary}</p>
-        </article>
-      `).join('');
-    }
-
-    // Contact
-    if (contactLeadEl) {
-      contactLeadEl.textContent = "Hiring for an internship, working on something interesting, or want to talk about a project? Reach out directly.";
-    }
-    if (contactEmailDisplay) contactEmailDisplay.textContent = profile.email;
-
-    // Music Player Info
-    updateSongDisplay(profile.song);
-    // If playing, adjust melody for new profile
-    if (isPlayingAudio) {
-      stopAudioSynthesizer();
-      startAudioSynthesizer();
-    }
-  }
-
-  // =========================================================================
-  // Projects Filtering & Rendering
-  // =========================================================================
-  function renderProjects(projects, filter) {
-    if (!projectsGridEl) return;
-
-    const filtered = filter === 'all'
-      ? projects
-      : projects.filter(p => p.category === filter);
-
-    projectsGridEl.innerHTML = filtered.map(p => `
-      <article class="project-card">
-        <div>
-          <div class="project-card-header">
-            <span class="project-role-badge">${p.role}</span>
-            <span class="project-badge">${p.badge}</span>
-          </div>
-          <h3 class="project-title">${p.title}</h3>
-          <p class="project-desc">${p.description}</p>
-          <ul class="project-highlights">
-            ${p.highlights.map(h => `<li>${h}</li>`).join('')}
-          </ul>
-        </div>
-        <div>
-          <div class="project-tech-row">
-            ${p.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
-          </div>
-          <div class="project-footer">
-            ${p.links.map(l => `
-              <a href="${l.url}" class="project-action-link" target="_blank" rel="noopener noreferrer">
-                <span>${l.label}</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-              </a>
-            `).join('')}
-          </div>
-        </div>
-      </article>
-    `).join('');
-  }
-
-  // =========================================================================
-  // Web Audio Synthesizer ("Current song on repeat" Interactive Audio Player)
-  // Zero external MP3 dependencies; plays pleasant ambient/acoustic melodies
-  // =========================================================================
-  function updateSongDisplay(song) {
-    if (songTitleEl) songTitleEl.textContent = song.title;
-    if (songArtistEl) songArtistEl.textContent = `— ${song.artist}`;
-    if (spotifyLinkEl) spotifyLinkEl.href = song.spotifyUrl;
-  }
-
-  function toggleAudio() {
-    if (isPlayingAudio) {
-      stopAudioSynthesizer();
-    } else {
-      startAudioSynthesizer();
-    }
-  }
-
-  function startAudioSynthesizer() {
-    try {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!audioCtx) {
-        audioCtx = new AudioContextClass();
+    contactForm.addEventListener('input', (e) => {
+      const el = e.target;
+      if (!el.matches?.('input, textarea')) return;
+      if (!supportsUserInvalid) {
+        const state = dirtyState.get(el) || { interacted: false, blurred: false };
+        state.interacted = true;
+        dirtyState.set(el, state);
+        if (state.blurred) updateFallback(el);
+      } else {
+        syncFieldAria(el, false);
       }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
+    });
 
-      masterGain = audioCtx.createGain();
-      masterGain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-      masterGain.connect(audioCtx.destination);
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
 
-      isPlayingAudio = true;
-      if (playIcon) playIcon.style.display = 'none';
-      if (pauseIcon) pauseIcon.style.display = 'block';
-      if (vinylRecord) vinylRecord.classList.add('playing');
-      if (equalizerWave) equalizerWave.classList.add('active');
-
-      const profile = PORTFOLIO_PROFILES[currentProfileId];
-      const notes = profile.song.frequencyNotes || [220, 261.63, 329.63, 392];
-      const stepInterval = (60 / profile.song.bpm) * 1000;
-
-      currentStep = 0;
-      playSynthNote(notes);
-      audioTimer = setInterval(() => {
-        currentStep = (currentStep + 1) % notes.length;
-        playSynthNote(notes);
-      }, stepInterval);
-    } catch (e) {
-      console.warn('Web Audio playback error:', e);
-    }
-  }
-
-  function playSynthNote(notes) {
-    if (!audioCtx || !isPlayingAudio) return;
-    const freq = notes[currentStep];
-
-    const osc = audioCtx.createOscillator();
-    const noteGain = audioCtx.createGain();
-
-    // Use warm sine wave for soothing lofi ambience
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
-    const now = audioCtx.currentTime;
-    noteGain.gain.setValueAtTime(0.001, now);
-    noteGain.gain.exponentialRampToValueAtTime(0.12, now + 0.08);
-    noteGain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
-
-    osc.connect(noteGain);
-    noteGain.connect(masterGain);
-
-    osc.start(now);
-    osc.stop(now + 1.25);
-  }
-
-  function stopAudioSynthesizer() {
-    isPlayingAudio = false;
-    if (audioTimer) {
-      clearInterval(audioTimer);
-      audioTimer = null;
-    }
-    if (playIcon) playIcon.style.display = 'block';
-    if (pauseIcon) pauseIcon.style.display = 'none';
-    if (vinylRecord) vinylRecord.classList.remove('playing');
-    if (equalizerWave) equalizerWave.classList.remove('active');
-  }
-
-  // =========================================================================
-  // Contact Form & Toast Notification
-  // =========================================================================
-  function initContactForm() {
-    if (copyEmailBtn) {
-      copyEmailBtn.addEventListener('click', () => {
-        const email = PORTFOLIO_PROFILES[currentProfileId].email;
-        navigator.clipboard.writeText(email).then(() => {
-          showToast(`Copied ${email} to clipboard!`);
-        }).catch(() => {
-          showToast(`Email: ${email}`);
-        });
-      });
-    }
-
-    if (contactForm) {
-      contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('contact-name').value;
-        const email = document.getElementById('contact-email-input').value;
-        const message = document.getElementById('contact-message').value;
-
-        if (contactFormStatus) {
-          contactFormStatus.textContent = `Thank you, ${name}! Opening your email client to dispatch to ${PORTFOLIO_PROFILES[currentProfileId].email}...`;
-          contactFormStatus.className = 'form-status success';
-        }
-
-        setTimeout(() => {
-          const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-          const body = encodeURIComponent(`Hi ${PORTFOLIO_PROFILES[currentProfileId].shortName},\n\n${message}\n\nFrom: ${name} (${email})`);
-          window.location.href = `mailto:${PORTFOLIO_PROFILES[currentProfileId].email}?subject=${subject}&body=${body}`;
-        }, 800);
-      });
-    }
-  }
-
-  function showToast(msg) {
-    if (!toastNotice) return;
-    toastNotice.textContent = msg;
-    toastNotice.classList.add('show');
-    setTimeout(() => {
-      toastNotice.classList.remove('show');
-    }, 3000);
-  }
-
-  // =========================================================================
-  // Navigation & Scrollspy
-  // =========================================================================
-  function initNavigation() {
-    const navLinks = document.querySelectorAll('.nav-link');
-    const sections = document.querySelectorAll('section[id]');
-
-    window.addEventListener('scroll', () => {
-      let currentSection = '';
-      const scrollPos = window.scrollY + 200;
-
-      sections.forEach(section => {
-        if (scrollPos >= section.offsetTop) {
-          currentSection = section.getAttribute('id');
+      // Validate all fields on submit attempt
+      let firstInvalid = null;
+      fields.forEach((el) => {
+        if (!el.validity.valid) {
+          if (!firstInvalid) firstInvalid = el;
+          if (!supportsUserInvalid) {
+            dirtyState.set(el, { interacted: true, blurred: true });
+            updateFallback(el);
+          } else {
+            // Force native :user-invalid state via reportValidity or fallback sync
+            el.classList.add('user-invalid-fallback');
+            el.setAttribute('aria-invalid', 'true');
+            linkError(el, true);
+            flagged.add(el);
+          }
+        } else {
+          el.classList.remove('user-invalid-fallback');
+          syncFieldAria(el, false);
         }
       });
 
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${currentSection}`) {
-          link.classList.add('active');
+      if (firstInvalid) {
+        playSfx('back');
+        firstInvalid.focus();
+        if (formStatusEl) {
+          formStatusEl.textContent = 'Please fix the highlighted fields before dispatching.';
         }
-      });
-    }, { passive: true });
+        return;
+      }
 
-    if (mobileMenuToggle && navLinksList) {
-      mobileMenuToggle.addEventListener('click', () => {
-        const isOpen = navLinksList.classList.toggle('mobile-open');
-        mobileMenuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      });
+      const name = document.getElementById('p5-name').value.trim();
+      const email = document.getElementById('p5-email').value.trim();
+      const message = document.getElementById('p5-message').value.trim();
 
-      // Close mobile menu when link clicked
-      navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-          navLinksList.classList.remove('mobile-open');
-          mobileMenuToggle.setAttribute('aria-expanded', 'false');
-        });
+      playSfx('confirm');
+      if (formStatusEl) {
+        formStatusEl.textContent = `Calling card ready! Opening your email client to send to ${profile.email}...`;
+      }
+      showToast('DISPATCHING CALLING CARD');
+
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`Hi Vedh,\n\n${message}\n\nFrom: ${name} (${email})`);
+      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+
+      contactForm.reset();
+      fields.forEach((el) => {
+        dirtyState.delete(el);
+        el.classList.remove('user-invalid-fallback', 'user-valid-fallback');
+        el.setAttribute('aria-invalid', 'false');
+        linkError(el, false);
       });
-    }
+    });
   }
 
   // =========================================================================
-  // Initialization
+  // Event Bindings & Keyboard Navigation
   // =========================================================================
-  document.addEventListener('DOMContentLoaded', () => {
-    initTheme();
-
-    // Attach project filter chips
-    const filterChips = document.querySelectorAll('[data-filter]');
-    filterChips.forEach(chip => {
-      chip.addEventListener('click', () => {
-        filterChips.forEach(c => c.classList.remove('active'));
-        chip.classList.add('active');
-        currentFilter = chip.getAttribute('data-filter');
-        const profile = PORTFOLIO_PROFILES[currentProfileId];
-        renderProjects(profile.projects, currentFilter);
+  function initEvents() {
+    // Main Menu Banners
+    menuBtns.forEach((btn) => {
+      btn.addEventListener('mouseenter', () => {
+        if (!btn.classList.contains('is-focused')) {
+          setFocusedMenu(btn.dataset.view, true);
+        }
+      });
+      btn.addEventListener('focus', () => {
+        setFocusedMenu(btn.dataset.view, false);
+      });
+      btn.addEventListener('click', () => {
+        openSubView(btn.dataset.view);
       });
     });
 
-    // Audio Play/Pause Button
-    if (playPauseBtn) {
-      playPauseBtn.addEventListener('click', toggleAudio);
+    // Corner Badges
+    cornerBadges.forEach((badge) => {
+      badge.addEventListener('mouseenter', () => playSfx('hover'));
+      badge.addEventListener('click', () => openSubView(badge.dataset.view));
+    });
+
+    // Back Button & Native <dialog> Close Event (handles Esc / back gesture cleanly)
+    if (backBtn) {
+      backBtn.addEventListener('click', closeSubView);
     }
 
-    initContactForm();
-    initNavigation();
+    if (dialogEl) {
+      dialogEl.addEventListener('close', () => {
+        activeSubView = null;
+        document.body.setAttribute('data-active-view', 'home');
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      });
+    }
 
-    // Load initial profile data
-    setProfile(currentProfileId, true);
+    // Sub-Screen Quick Navigation Tabs
+    subTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const nextView = tab.dataset.subview;
+        if (nextView && nextView !== activeSubView) {
+          openSubView(nextView);
+        }
+      });
+    });
+
+    // Project Category Filters
+    if (filterRow) {
+      filterRow.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-filter]');
+        if (!btn) return;
+        const filter = btn.dataset.filter;
+        if (filter === currentFilter) return;
+        currentFilter = filter;
+        playSfx('hover');
+        filterRow.querySelectorAll('[data-filter]').forEach((b) => {
+          const active = b.dataset.filter === filter;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        renderProjects(currentFilter);
+      });
+    }
+
+    // About Portrait Toggle (Persona 5 Art <-> Real Clean-Shaven Photo)
+    if (photoToggleBtn && aboutPhotoEl) {
+      photoToggleBtn.addEventListener('click', () => {
+        showingRealPhoto = !showingRealPhoto;
+        playSfx('hover');
+        aboutPhotoEl.src = showingRealPhoto ? profile.realPhoto : profile.avatar;
+        photoToggleBtn.textContent = showingRealPhoto ? 'SHOW P5 ART' : 'SHOW REAL PHOTO';
+      });
+    }
+
+    // Copy Email Button
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', async () => {
+        playSfx('confirm');
+        try {
+          await navigator.clipboard.writeText(profile.email);
+          showToast('EMAIL COPIED TO CLIPBOARD');
+        } catch {
+          showToast(profile.email);
+        }
+      });
+    }
+
+    // SFX Toggle
+    if (sfxToggleBtn) {
+      sfxToggleBtn.addEventListener('click', () => {
+        sfxEnabled = !sfxEnabled;
+        sfxToggleBtn.setAttribute('aria-pressed', sfxEnabled ? 'true' : 'false');
+        sfxToggleBtn.querySelector('span').textContent = sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
+        if (sfxEnabled) playSfx('hover');
+      });
+    }
+
+    // Persona 5 Main Menu Keyboard Arrow Navigation (Up/Down/Enter)
+    document.addEventListener('keydown', (e) => {
+      if (dialogEl && dialogEl.open) return;
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+
+      e.preventDefault();
+      const idx = menuBtns.findIndex((b) => b.classList.contains('is-focused'));
+      const currentIdx = idx >= 0 ? idx : 2; // Default ABOUT
+      const nextIdx = e.key === 'ArrowDown'
+        ? (currentIdx + 1) % menuBtns.length
+        : (currentIdx - 1 + menuBtns.length) % menuBtns.length;
+      const nextBtn = menuBtns[nextIdx];
+      setFocusedMenu(nextBtn.dataset.view, true);
+      nextBtn.focus();
+    });
+
+    // Hash Navigation Support
+    window.addEventListener('hashchange', () => {
+      const hashView = window.location.hash.replace('#', '').toLowerCase();
+      if (['projects', 'skills', 'about', 'contact'].includes(hashView)) {
+        if (activeSubView !== hashView) openSubView(hashView, { silent: true });
+      } else if (dialogEl && dialogEl.open) {
+        closeSubView();
+      }
+    });
+  }
+
+  // =========================================================================
+  // Boot
+  // =========================================================================
+  document.addEventListener('DOMContentLoaded', () => {
+    renderProjects('all');
+    renderSkills();
+    renderAboutAndContact();
+    initContactValidation();
+    initEvents();
+
+    // Default initial landing state matches reference image (ABOUT highlighted white)
+    setFocusedMenu('about', false);
+
+    // Open direct hash view if visitor arrived via #projects / #skills / #about / #contact
+    const initialHash = window.location.hash.replace('#', '').toLowerCase();
+    if (['projects', 'skills', 'about', 'contact'].includes(initialHash)) {
+      openSubView(initialHash, { silent: true });
+    }
   });
 })();

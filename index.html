@@ -1,352 +1,527 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
 
-  <!-- Instant Theme Detection Script to Prevent FOUC -->
-  <script>
-    (function() {
-      try {
-        var savedTheme = localStorage.getItem('theme');
-        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = savedTheme ? savedTheme : (prefersDark ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
-      } catch (e) {}
-    })();
-  </script>
-
-  <title>Vedh Jayesh Naik — Personal Portfolio</title>
-  <meta name="description" content="Personal portfolio of Vedh Jayesh Naik — Computer Science & Engineering student at ITM Kharghar, interested in cybersecurity, cloud, and data science.">
+  <title>VEDH — Computer Engineer | Portfolio</title>
+  <meta name="description" content="Persona 5-inspired 2D game UI developer portfolio of Vedh Jayesh Naik — Computer Science & Engineering student at ITM Kharghar focused on cybersecurity, cloud infrastructure, and web engineering.">
   <meta name="author" content="Vedh Jayesh Naik">
   <link rel="canonical" href="https://vedh-portfolio.vercel.app/">
 
   <!-- Open Graph / Meta -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vedh-portfolio.vercel.app/">
-  <meta property="og:title" content="Vedh Jayesh Naik — Personal Portfolio">
-  <meta property="og:description" content="Personal portfolio of Vedh Jayesh Naik — Computer Science & Engineering student at ITM Kharghar, interested in cybersecurity, cloud, and data science.">
-  <meta property="og:image" content="assets/profile/vedh.jpg">
+  <meta property="og:title" content="VEDH — Computer Engineer">
+  <meta property="og:description" content="Interactive Persona 5-styled developer portfolio of Vedh Jayesh Naik — Projects, Skills, About, and Contact.">
+  <meta property="og:image" content="assets/profile/vedh-p5.png">
 
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23191816'/><text x='50' y='68' font-size='56' font-family='serif' font-weight='700' fill='%23fbfaf8' text-anchor='middle'>V</text></svg>" type="image/svg+xml">
+  <!-- Favicon: Persona 5 Crimson/Black Ransom V -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23E60012'/><polygon points='10,12 88,6 92,90 14,94' fill='%230B0B0D' stroke='%23FFFFFF' stroke-width='6'/><text x='50' y='72' font-size='64' font-family='Impact,Arial Black,sans-serif' font-weight='900' fill='%23FFFFFF' text-anchor='middle' transform='rotate(-7 50 50)'>V</text></svg>" type="image/svg+xml">
 
-  <!-- Google Fonts: Newsreader (Editorial Serif) & Plus Jakarta Sans (Modern Sans) -->
+  <!-- Google Fonts: Authentic Ransom Cutout + Condensed Comic Display + Crisp Readable Body -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Archivo+Black&family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="p5-body" data-active-view="home">
 
-  <!-- Accessible Skip Link -->
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#p5-main" class="skip-link">Skip to main menu</a>
 
-  <!-- Header Navigation -->
-  <header class="site-header" id="header">
-    <div class="container nav-container">
-      
-      <!-- Brand Logo / Name -->
-      <a href="#hero" class="brand" aria-label="Home">
-        <span class="brand-monogram" id="brand-monogram" aria-hidden="true">VN</span>
-        <span class="brand-name" id="brand-name">Vedh Jayesh Naik</span>
-      </a>
+  <!-- =======================================================================
+       FULL-BLEED 2D PERSONA 5 MAIN MENU STAGE
+       ======================================================================= -->
+  <main id="p5-main" class="p5-stage" tabindex="-1">
 
-      <!-- Desktop Nav Links -->
-      <nav aria-label="Main Navigation">
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#hero" class="nav-link active">Intro</a></li>
-          <li><a href="#projects" class="nav-link">Projects</a></li>
-          <li><a href="#resume" class="nav-link">Resume</a></li>
-          <li><a href="#media" class="nav-link">Learning</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
-        </ul>
-      </nav>
+    <!-- Pure 2D Vector Background: Crimson Red, Halftones, Slashes, Stars, Shards -->
+    <svg class="p5-bg-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <!-- Bold Comic Halftone Dot Pattern (rotated diagonally) -->
+        <pattern id="p5-halftone" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-34)">
+          <circle cx="4" cy="4" r="4.1" fill="#0B0B0D"/>
+          <circle cx="12" cy="12" r="3.4" fill="#0B0B0D"/>
+        </pattern>
+        <pattern id="p5-halftone-fine" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-34)">
+          <circle cx="6" cy="6" r="2.7" fill="#0B0B0D"/>
+        </pattern>
 
-      <!-- Header Controls: Profile Mode Switcher + Theme Toggle -->
-      <div class="header-actions">
-        
-        <!-- Theme Toggle -->
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark and light theme">
-          <span id="theme-toggle-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </span>
-        </button>
+        <!-- Reusable Nested Outlined Comic 5-Point Star -->
+        <g id="p5-comic-star">
+          <polygon points="0,-62 15,-20 60,-18 24,10 38,54 0,28 -38,54 -24,10 -60,-18 -15,-20" fill="#0B0B0D"/>
+          <polygon points="0,-48 11,-15 46,-14 18,8 29,41 0,21 -29,41 -18,8 -46,-14 -11,-15" fill="#E60012"/>
+          <polygon points="0,-35 8,-11 33,-10 13,6 21,30 0,15 -21,30 -13,6 -33,-10 -8,-11" fill="#0B0B0D"/>
+          <polygon points="0,-21 5,-7 20,-6 8,3 12,18 0,9 -12,18 -8,3 -20,-6 -5,-7" fill="#E60012"/>
+        </g>
 
-        <!-- Mobile Menu Toggle -->
-        <button type="button" class="icon-btn mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
+        <!-- Reusable White-Edged Star -->
+        <g id="p5-comic-star-white">
+          <polygon points="0,-64 16,-21 62,-19 25,11 39,56 0,29 -39,56 -25,11 -62,-19 -16,-21" fill="#0B0B0D"/>
+          <polygon points="0,-50 12,-16 48,-15 19,8 30,43 0,22 -30,43 -19,8 -48,-15 -12,-16" fill="#FFFFFF"/>
+          <polygon points="0,-36 9,-12 34,-11 14,6 21,31 0,16 -21,31 -14,6 -34,-11 -9,-12" fill="#E60012"/>
+          <polygon points="0,-22 5,-7 21,-6 8,4 13,19 0,10 -13,19 -8,4 -21,-6 -5,-7" fill="#0B0B0D"/>
+        </g>
+      </defs>
 
-      </div>
-    </div>
-  </header>
+      <!-- Solid Crimson Base (#E60012) -->
+      <rect width="1600" height="900" fill="#E60012"/>
 
-  <!-- Main Content Landmark -->
-  <main id="main-content" tabindex="-1">
+      <!-- Diagonal Comic Halftone Dot Wedges -->
+      <polygon points="0,0 590,0 0,720" fill="url(#p5-halftone)" opacity="0.92"/>
+      <polygon points="0,660 290,900 0,900" fill="url(#p5-halftone-fine)" opacity="0.88"/>
+      <polygon points="1240,900 1600,590 1600,900" fill="url(#p5-halftone)" opacity="0.88"/>
 
-    <!-- Hero & Editorial Intro Section -->
-    <section class="hero-section" id="hero">
-      <div class="container">
-        
-        <!-- Hero Statement / Headline -->
-        <div class="hero-tagline-wrap">
-          <h1 class="hero-tagline" id="hero-tagline">
-            Computer Science &amp; Engineering student at ITM Kharghar, interested in cybersecurity, cloud infrastructure, and data science.
+      <!-- Left-Side Jagged Pitch-Black Diagonal Slashes -->
+      <polygon points="0,165 315,0 375,0 0,235" fill="#0B0B0D"/>
+      <polygon points="0,285 430,0 455,0 0,315" fill="#0B0B0D"/>
+      <polygon points="0,695 365,455 375,470 0,750" fill="#0B0B0D"/>
+      <polygon points="0,780 285,590 295,602 0,815" fill="#0B0B0D"/>
+
+      <!-- Center Sweeping Diagonal Slash Beams (Separating Menu & Portrait) -->
+      <polygon points="735,0 818,0 595,215 568,198" fill="#0B0B0D"/>
+      <polygon points="842,0 874,0 605,270 586,256" fill="#0B0B0D"/>
+      <polygon points="565,900 668,900 1050,455 1008,438" fill="#0B0B0D"/>
+      <polygon points="695,900 740,900 1110,480 1082,465" fill="#0B0B0D"/>
+      <polygon points="502,900 536,900 845,565 822,555" fill="#0B0B0D"/>
+
+      <!-- Bottom-Right Sweeping Diagonal Slashes -->
+      <polygon points="1340,900 1600,605 1600,675 1412,900" fill="#0B0B0D"/>
+      <polygon points="1485,900 1600,745 1600,785 1518,900" fill="#0B0B0D"/>
+
+      <!-- Scattered Background Outlined Stars (Matching Reference Positions) -->
+      <use href="#p5-comic-star" transform="translate(68, 62) scale(1.18) rotate(-14)"/>
+      <use href="#p5-comic-star" transform="translate(88, 476) scale(1.05) rotate(12)"/>
+      <use href="#p5-comic-star" transform="translate(185, 868) scale(1.25) rotate(-10)"/>
+      <use href="#p5-comic-star" transform="translate(882, 165) scale(0.75) rotate(-18)"/>
+      <use href="#p5-comic-star" transform="translate(1418, 206) scale(1.06) rotate(10)"/>
+      <use href="#p5-comic-star-white" transform="translate(1512, 392) scale(0.42) rotate(18)"/>
+
+      <!-- Crisp Pure-White Angular Speed Shards / Polygon Fragments -->
+      <polygon points="710,115 760,82 828,178" fill="#FFFFFF"/>
+      <polygon points="722,182 786,204 745,212" fill="#FFFFFF"/>
+      <polygon points="665,568 740,596 672,586" fill="#FFFFFF"/>
+      <polygon points="656,635 724,638 674,655" fill="#FFFFFF"/>
+      <polygon points="1415,50 1474,34 1380,174" fill="#FFFFFF"/>
+      <polygon points="1508,224 1592,175 1598,208" fill="#FFFFFF"/>
+      <polygon points="1502,265 1564,256 1558,280" fill="#FFFFFF"/>
+    </svg>
+
+    <!-- Main 2-Column 2D Game Layout -->
+    <div class="p5-menu-grid">
+
+      <!-- LEFT COLUMN: Ransom 'VEDH', 'COMPUTER ENGINEER', Angled Menu Stack -->
+      <section class="p5-left-col" aria-label="Identity and Navigation">
+
+        <!-- Ransom-Note 'VEDH' Cutout Title -->
+        <header class="p5-brand-block">
+          <h1 class="p5-ransom-title" aria-label="VEDH">
+            <span class="p5-letter p5-letter-v" aria-hidden="true"><span>V</span></span>
+            <span class="p5-letter p5-letter-e" aria-hidden="true"><span>E</span></span>
+            <span class="p5-letter p5-letter-d" aria-hidden="true"><span>D</span></span>
+            <span class="p5-letter p5-letter-h" aria-hidden="true"><span>H</span></span>
           </h1>
-        </div>
-
-        <!-- Editorial Split Layout -->
-        <div class="hero-layout">
-          
-          <!-- Narrative Column -->
-          <div class="intro-column">
-            <h2 class="section-label">Intro</h2>
-            <div id="intro-paragraphs">
-              <!-- Rendered via JavaScript -->
-            </div>
-          </div>
-
-          <!-- Editorial Portrait Card -->
-          <aside class="editorial-portrait-card">
-            <div class="portrait-frame">
-              <img id="portrait-img" class="portrait-img" src="assets/profile/vedh.jpg" alt="Portrait" width="480" height="570" loading="eager" fetchpriority="high">
-            </div>
-
-            <div class="status-badge-wrap">
-              <span class="status-indicator"></span>
-              <span id="status-badge-text">Open to internships</span>
-            </div>
-
-            <div class="portrait-meta">
-              <div class="portrait-name" id="portrait-name">Vedh Jayesh Naik</div>
-              <div class="portrait-location" id="portrait-location">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                <span>Ghansoli, Navi Mumbai, India</span>
-              </div>
-            </div>
-
-            <!-- Social Links -->
-            <div class="social-links-row" id="social-links-row">
-              <!-- Rendered via JavaScript -->
-            </div>
-          </aside>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Quotes & Philosophy Section -->
-    <section class="quotes-section" id="quotes" aria-label="Personal Philosophy">
-      <div class="container">
-        <div class="quotes-grid" id="quotes-grid">
-          <!-- Rendered via JavaScript -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section: "both serious and fun!" -->
-    <section class="projects-section" id="projects">
-      <div class="container">
-        <header class="section-header">
-          <h2 class="section-title">My Projects</h2>
-          <p class="section-subtitle">Client work, college practicals, and lab studies</p>
+          <p class="p5-subtitle" id="p5-subtitle">COMPUTER ENGINEER</p>
         </header>
 
-        <!-- Category Filter Chips -->
-        <div class="projects-filter-bar" role="tablist" aria-label="Filter projects">
-          <button type="button" class="filter-chip active" data-filter="all" role="tab" aria-selected="true">All Works</button>
-          <button type="button" class="filter-chip" data-filter="web" role="tab" aria-selected="false">Web</button>
-          <button type="button" class="filter-chip" data-filter="cloud" role="tab" aria-selected="false">Cloud &amp; DevOps</button>
-          <button type="button" class="filter-chip" data-filter="security" role="tab" aria-selected="false">Security</button>
-          <button type="button" class="filter-chip" data-filter="ml" role="tab" aria-selected="false">ML &amp; DSA</button>
-        </div>
-
-        <!-- Projects Grid -->
-        <div class="projects-grid" id="projects-grid">
-          <!-- Rendered via JavaScript -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Resume & Track Record Section -->
-    <section class="resume-section" id="resume">
-      <div class="container">
-        <div class="resume-header-row">
-          <div>
-            <h2 class="section-title">My Resume</h2>
-            <p class="section-subtitle">Skills and education</p>
-          </div>
-          <a href="assets/resume.pdf" class="btn-primary" id="resume-download-btn" download="Vedh_Naik_Resume.pdf">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>Download Full Resume (PDF)</span>
-          </a>
-        </div>
-
-        <div class="resume-layout">
-          <!-- Left: Experience Timeline -->
-          <div>
-            <h3 class="resume-column-title">Technical Skills</h3>
-            <div class="timeline" id="experience-timeline">
-              <!-- Rendered via JavaScript -->
-            </div>
-          </div>
-
-          <!-- Right: Education -->
-          <div>
-            <h3 class="resume-column-title">Education</h3>
-            <div id="education-grid">
-              <!-- Rendered via JavaScript -->
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Currently Learning Section -->
-    <section class="media-section" id="media">
-      <div class="container">
-        <header class="section-header">
-          <h2 class="section-title">Currently Learning</h2>
-          <p class="section-subtitle">What I'm focused on right now</p>
-        </header>
-
-        <div class="media-grid" id="media-grid">
-          <!-- Rendered via JavaScript -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact-section" id="contact">
-      <div class="container">
-        <header class="section-header">
-          <h2 class="section-title">Contact Me</h2>
-          <p class="section-subtitle">Internships, projects, or just a conversation</p>
-        </header>
-
-        <div class="contact-layout">
-          <!-- Left Column -->
-          <div class="contact-info-col">
-            <p class="contact-lead" id="contact-lead">
-              Hiring for an internship, working on something interesting, or want to talk about a project? Reach out directly.
-            </p>
-
-            <div class="contact-email-box">
-              <span class="email-display" id="contact-email-display">vedh1440@gmail.com</span>
-              <button type="button" class="btn-secondary" id="copy-email-btn" aria-label="Copy email address to clipboard">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <span>Copy</span>
+        <!-- Stacked, Angled Jagged Menu Banners -->
+        <nav class="p5-nav" aria-label="Main Menu">
+          <ul class="p5-nav-list" id="p5-nav-list">
+            <li class="p5-nav-row p5-row-projects">
+              <button type="button" class="p5-menu-btn" data-view="projects">
+                <span class="p5-btn-shadow p5-shadow-white-lb" aria-hidden="true"></span>
+                <span class="p5-btn-slash" aria-hidden="true"></span>
+                <span class="p5-btn-face">
+                  <span class="p5-btn-text">PROJECTS</span>
+                </span>
               </button>
-            </div>
-          </div>
+            </li>
+            <li class="p5-nav-row p5-row-skills">
+              <button type="button" class="p5-menu-btn" data-view="skills">
+                <span class="p5-btn-shadow p5-shadow-dark" aria-hidden="true"></span>
+                <span class="p5-btn-slash" aria-hidden="true"></span>
+                <span class="p5-btn-face">
+                  <span class="p5-btn-text">SKILLS</span>
+                </span>
+              </button>
+            </li>
+            <li class="p5-nav-row p5-row-about">
+              <button type="button" class="p5-menu-btn is-focused" data-view="about">
+                <span class="p5-btn-shadow p5-shadow-dark" aria-hidden="true"></span>
+                <span class="p5-btn-slash" aria-hidden="true"></span>
+                <span class="p5-btn-face">
+                  <span class="p5-btn-text">ABOUT</span>
+                </span>
+              </button>
+            </li>
+            <li class="p5-nav-row p5-row-contact">
+              <button type="button" class="p5-menu-btn" data-view="contact">
+                <span class="p5-btn-shadow p5-shadow-white-rb" aria-hidden="true"></span>
+                <span class="p5-btn-slash" aria-hidden="true"></span>
+                <span class="p5-btn-face">
+                  <span class="p5-btn-text">CONTACT</span>
+                </span>
+              </button>
+            </li>
+          </ul>
+        </nav>
 
-          <!-- Right Column: Interactive Contact Form -->
-          <form class="contact-form" id="contact-form">
-            <div class="form-group">
-              <label for="contact-name" class="form-label">Your Name</label>
-              <input type="text" id="contact-name" class="form-input" placeholder="e.g. Maya Lin" required>
-            </div>
+      </section>
 
-            <div class="form-group">
-              <label for="contact-email-input" class="form-label">Your Email</label>
-              <input type="email" id="contact-email-input" class="form-input" placeholder="e.g. name@example.com" required>
-            </div>
+      <!-- RIGHT COLUMN: Overlapping Jagged Starbursts + Vedh Persona 5 Cutout Portrait -->
+      <section class="p5-right-col" aria-label="Portrait of Vedh">
+        <div class="p5-portrait-stage">
 
-            <div class="form-group">
-              <label for="contact-message" class="form-label">Message</label>
-              <textarea id="contact-message" class="form-textarea" placeholder="What's on your mind?" required></textarea>
-            </div>
+          <!-- Dramatic Layered Overlapping Black/White/Red Starburst Frame -->
+          <svg class="p5-starburst-svg" viewBox="0 0 900 900" aria-hidden="true" focusable="false">
+            <!-- Giant Main Starburst Behind Head & Shoulders -->
+            <g class="p5-star-main" transform="translate(505, 420)">
+              <!-- Outer Huge Pitch-Black Star -->
+              <polygon points="0,-420 112,-142 405,-138 170,58 262,345 0,175 -262,345 -170,58 -405,-138 -112,-142" fill="#0B0B0D"/>
+              <!-- Crisp Thick Pure-White Star -->
+              <polygon points="0,-355 95,-118 345,-115 142,48 220,290 0,145 -220,290 -142,48 -345,-115 -95,-118" fill="#FFFFFF"/>
+              <!-- Inner Black Star -->
+              <polygon points="0,-292 78,-96 285,-94 116,40 182,238 0,118 -182,238 -116,40 -285,-94 -78,-96" fill="#0B0B0D"/>
+              <!-- Inner White Highlight Star -->
+              <polygon points="0,-240 64,-78 232,-76 95,32 148,195 0,96 -148,195 -95,32 -232,-76 -64,-78" fill="#FFFFFF"/>
+              <!-- Core Black -->
+              <polygon points="0,-195 52,-64 188,-62 78,26 120,158 0,78 -120,158 -78,26 -188,-62 -52,-64" fill="#0B0B0D"/>
+            </g>
 
-            <button type="submit" class="btn-primary" style="width: fit-content;">
-              <span>Send Message</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            </button>
+            <!-- Secondary Overlapping Red/White/Black Star (Mid-Left of Neck) -->
+            <g class="p5-star-midleft" transform="translate(182, 470) rotate(-14)">
+              <polygon points="0,-185 48,-62 178,-58 75,26 114,152 0,76 -114,152 -75,26 -178,-58 -48,-62" fill="#0B0B0D"/>
+              <polygon points="0,-148 38,-49 142,-46 60,21 91,121 0,60 -91,121 -60,21 -142,-46 -38,-49" fill="#E60012"/>
+              <polygon points="0,-116 30,-38 112,-36 47,16 71,95 0,47 -71,95 -47,16 -112,-36 -30,-38" fill="#FFFFFF"/>
+              <polygon points="0,-88 22,-29 84,-27 35,12 54,72 0,36 -54,72 -35,12 -84,-27 -22,-29" fill="#0B0B0D"/>
+              <polygon points="0,-54 14,-18 52,-17 22,7 33,44 0,22 -33,44 -22,7 -52,-17 -14,-18" fill="#E60012"/>
+            </g>
 
-            <div id="form-status" class="form-status" role="alert"></div>
-          </form>
+            <!-- Lower-Left Overlapping Jagged White/Black Star -->
+            <g class="p5-star-lowleft" transform="translate(215, 692) rotate(12)">
+              <polygon points="0,-138 35,-46 132,-44 55,19 85,112 0,56 -85,112 -55,19 -132,-44 -35,-46" fill="#0B0B0D"/>
+              <polygon points="0,-108 27,-36 104,-34 43,15 66,88 0,44 -66,88 -43,15 -104,-34 -27,-36" fill="#FFFFFF"/>
+              <polygon points="0,-78 20,-26 75,-24 31,11 48,64 0,32 -48,64 -31,11 -75,-24 -20,-26" fill="#0B0B0D"/>
+              <polygon points="0,-46 12,-15 44,-14 18,6 28,37 0,19 -28,37 -18,6 -44,-14 -12,-15" fill="#E60012"/>
+            </g>
+
+            <!-- Right-Side Overlapping Star Peeking Past Shoulder -->
+            <g class="p5-star-right" transform="translate(778, 535) rotate(16)">
+              <polygon points="0,-130 34,-44 126,-42 52,18 80,108 0,54 -80,108 -52,18 -126,-42 -34,-44" fill="#0B0B0D"/>
+              <polygon points="0,-96 25,-32 92,-30 38,13 59,80 0,40 -59,80 -38,13 -92,-30 -25,-32" fill="#FFFFFF"/>
+              <polygon points="0,-64 16,-21 62,-20 26,9 39,53 0,26 -39,53 -26,9 -62,-20 -16,-21" fill="#0B0B0D"/>
+              <polygon points="0,-38 10,-12 36,-11 15,5 23,31 0,15 -23,31 -15,5 -36,-11 -10,-12" fill="#E60012"/>
+            </g>
+          </svg>
+
+          <!-- Isolated High-Res Persona 5 Portrait Cutout of Vedh (LCP Hero Image) -->
+          <picture class="p5-portrait-picture">
+            <source srcset="assets/profile/vedh-p5.webp" type="image/webp">
+            <img
+              src="assets/profile/vedh-p5.png"
+              alt="Persona 5 anime-style portrait of Vedh Jayesh Naik"
+              class="p5-portrait-img"
+              width="917"
+              height="1002"
+              fetchpriority="high"
+              decoding="async"
+            >
+          </picture>
         </div>
-      </div>
-    </section>
+      </section>
+
+    </div>
+
+    <!-- =====================================================================
+         CORNER GAME UI BADGES (Exact Match to Reference + Interactive!)
+         ===================================================================== -->
+    <button type="button" class="p5-corner-badge p5-badge-tr" data-view="about" aria-label="Open Confidant Profile (About Vedh)" title="Confidant Profile">
+      <picture>
+        <source srcset="assets/profile/badge-confidant-tr.webp" type="image/webp">
+        <img src="assets/profile/badge-confidant-tr.png" alt="" width="116" height="112" decoding="async">
+      </picture>
+    </button>
+
+    <button type="button" class="p5-corner-badge p5-badge-bl" data-view="about" aria-label="Open Confidant Dossier" title="Confidant Dossier">
+      <picture>
+        <source srcset="assets/profile/badge-confidant-bl.webp" type="image/webp">
+        <img src="assets/profile/badge-confidant-bl.png" alt="" width="127" height="113" decoding="async">
+      </picture>
+    </button>
+
+    <button type="button" class="p5-corner-badge p5-badge-br" data-view="contact" aria-label="Send a Calling Card (Contact)" title="Send a Calling Card">
+      <picture>
+        <source srcset="assets/profile/badge-phantom-br.webp" type="image/webp">
+        <img src="assets/profile/badge-phantom-br.png" alt="" width="119" height="117" decoding="async">
+      </picture>
+    </button>
+
+    <!-- Minimal Persona 5 HUD Sound Toggle (Tucked Top-Center, Unobtrusive) -->
+    <div class="p5-hud-micro" aria-label="Interface Controls">
+      <button type="button" class="p5-hud-chip" id="p5-sfx-toggle" aria-pressed="true" title="Toggle retro UI sound effects">
+        <span>SFX: ON</span>
+      </button>
+    </div>
 
   </main>
 
-  <!-- Footer with Iconic "Current Song on Repeat" Audio Player Widget -->
-  <footer class="site-footer">
-    <div class="container footer-content">
-      
-      <!-- Top Row: Brand & Quick Links -->
-      <div class="footer-top">
-        <h2 class="footer-brand-title">Vedh Jayesh Naik</h2>
-        <ul class="footer-nav">
-          <li><a href="#hero">Intro</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#resume">Resume</a></li>
-          <li><a href="#media">Learning</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
+  <!-- =======================================================================
+       FULL-SCREEN 2D PERSONA 5 SUB-SCREEN OVERLAY (Native <dialog> Modal)
+       Opens when clicking PROJECTS, SKILLS, ABOUT, or CONTACT
+       ======================================================================= -->
+  <dialog id="p5-panel-dialog" class="p5-dialog" aria-labelledby="p5-panel-heading">
 
-      <!-- Signature Music Player Widget -->
-      <div class="music-player-widget" aria-label="Interactive Music Player">
-        <div class="music-widget-left">
-          
-          <!-- Spinning Vinyl Record Animation -->
-          <div class="vinyl-record" id="vinyl-record" aria-hidden="true">
-            <div class="vinyl-center"></div>
+    <!-- Subtle Vector Diagonal Accent Backdrop Inside Sub-Screen -->
+    <div class="p5-panel-bg" aria-hidden="true"></div>
+
+    <div class="p5-panel-shell">
+      <!-- Top In-Game HUD Header Bar -->
+      <header class="p5-panel-topbar">
+        <div class="p5-topbar-left">
+          <button type="button" class="p5-back-btn" id="p5-back-btn" autofocus>
+            <span class="p5-keycap">ESC</span>
+            <span>MAIN MENU</span>
+          </button>
+        </div>
+
+        <nav class="p5-subnav" aria-label="Portfolio Sections">
+          <button type="button" class="p5-subtab" data-subview="projects">PROJECTS</button>
+          <button type="button" class="p5-subtab" data-subview="skills">SKILLS</button>
+          <button type="button" class="p5-subtab" data-subview="about">ABOUT</button>
+          <button type="button" class="p5-subtab" data-subview="contact">CONTACT</button>
+        </nav>
+      </header>
+
+      <!-- Active View Container (Swapped with View Transitions API) -->
+      <div class="p5-panel-body" id="p5-panel-body">
+
+        <!-- VIEW 1: PROJECTS -->
+        <section class="p5-view" id="view-projects" data-panel="projects" hidden>
+          <div class="p5-view-header">
+            <span class="p5-view-kicker">MISSION ARCHIVE</span>
+            <h1 id="p5-panel-heading-projects" class="p5-view-title" tabindex="-1">PROJECTS</h1>
+            <p class="p5-view-sub">Client work, SIH 2024 concept, college practicals, and lab studies.</p>
           </div>
 
-          <!-- Song Info & Equalizer Wave -->
-          <div class="song-info">
-            <span class="song-label">
-              <span>Current song on repeat:</span>
-              <span class="equalizer-wave" id="equalizer-wave" aria-hidden="true">
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-              </span>
-            </span>
-            <div class="song-title-row">
-              <span class="song-title" id="song-title">Resonance</span>
-              <span class="song-artist" id="song-artist">— HOME</span>
+          <div class="p5-filter-row" role="tablist" aria-label="Filter projects by category" id="p5-project-filters">
+            <button type="button" class="p5-filter-btn is-active" data-filter="all" role="tab" aria-selected="true">ALL WORKS</button>
+            <button type="button" class="p5-filter-btn" data-filter="web" role="tab" aria-selected="false">WEB</button>
+            <button type="button" class="p5-filter-btn" data-filter="cloud" role="tab" aria-selected="false">CLOUD &amp; DEVOPS</button>
+            <button type="button" class="p5-filter-btn" data-filter="security" role="tab" aria-selected="false">SECURITY</button>
+            <button type="button" class="p5-filter-btn" data-filter="ml" role="tab" aria-selected="false">ML &amp; DSA</button>
+          </div>
+
+          <div class="p5-projects-grid" id="p5-projects-grid"></div>
+        </section>
+
+        <!-- VIEW 2: SKILLS -->
+        <section class="p5-view" id="view-skills" data-panel="skills" hidden>
+          <div class="p5-view-header">
+            <span class="p5-view-kicker">EQUIPPED ARSENAL</span>
+            <h1 id="p5-panel-heading-skills" class="p5-view-title" tabindex="-1">SKILLS</h1>
+            <p class="p5-view-sub">Verified technical stack, tools, and active learning tracks.</p>
+          </div>
+
+          <div class="p5-skills-layout">
+            <div class="p5-skills-col">
+              <h2 class="p5-col-banner">TECHNICAL STACK</h2>
+              <div class="p5-skill-groups" id="p5-skill-groups"></div>
+            </div>
+
+            <div class="p5-learning-col">
+              <h2 class="p5-col-banner p5-col-banner-white">CURRENTLY LEARNING</h2>
+              <div class="p5-learning-list" id="p5-learning-list"></div>
+
+              <!-- Flat Persona 5 Focus Star Graphic (Zero Fake Numbers) -->
+              <div class="p5-focus-card">
+                <span class="p5-focus-tag">CORE FOCUS PILLARS</span>
+                <svg class="p5-pentagon-svg" viewBox="-36 0 432 290" role="img" aria-label="Five focus areas: Cybersecurity, Cloud, Web, Data and ML, Linux">
+                  <!-- Outer Black Polygon -->
+                  <polygon points="180,36 308,118 260,248 100,248 52,118" fill="#0B0B0D" stroke="#FFFFFF" stroke-width="4"/>
+                  <!-- Inner Star Guide -->
+                  <polygon points="180,68 274,128 238,224 122,224 86,128" fill="none" stroke="#E60012" stroke-width="3"/>
+                  <!-- Red Flat Focus Shape -->
+                  <polygon points="180,58 286,125 245,232 114,228 74,126" fill="#E60012" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="3"/>
+                  <!-- Spokes -->
+                  <line x1="180" y1="152" x2="180" y2="36" stroke="#0B0B0D" stroke-width="2.5"/>
+                  <line x1="180" y1="152" x2="308" y2="118" stroke="#0B0B0D" stroke-width="2.5"/>
+                  <line x1="180" y1="152" x2="260" y2="248" stroke="#0B0B0D" stroke-width="2.5"/>
+                  <line x1="180" y1="152" x2="100" y2="248" stroke="#0B0B0D" stroke-width="2.5"/>
+                  <line x1="180" y1="152" x2="52" y2="118" stroke="#0B0B0D" stroke-width="2.5"/>
+                  <!-- Vertex Star Dots -->
+                  <circle cx="180" cy="58" r="6" fill="#FFFFFF" stroke="#0B0B0D" stroke-width="3"/>
+                  <circle cx="286" cy="125" r="6" fill="#FFFFFF" stroke="#0B0B0D" stroke-width="3"/>
+                  <circle cx="245" cy="232" r="6" fill="#FFFFFF" stroke="#0B0B0D" stroke-width="3"/>
+                  <circle cx="114" cy="228" r="6" fill="#FFFFFF" stroke="#0B0B0D" stroke-width="3"/>
+                  <circle cx="74" cy="126" r="6" fill="#FFFFFF" stroke="#0B0B0D" stroke-width="3"/>
+                  <!-- Labels -->
+                  <text x="180" y="22" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed,sans-serif" font-weight="900" font-style="italic" font-size="18">CYBERSECURITY</text>
+                  <text x="320" y="114" text-anchor="start" fill="#FFFFFF" font-family="Barlow Condensed,sans-serif" font-weight="900" font-style="italic" font-size="17">CLOUD</text>
+                  <text x="272" y="274" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed,sans-serif" font-weight="900" font-style="italic" font-size="18">WEB DEV</text>
+                  <text x="88" y="274" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed,sans-serif" font-weight="900" font-style="italic" font-size="18">ML / DATA</text>
+                  <text x="42" y="114" text-anchor="end" fill="#FFFFFF" font-family="Barlow Condensed,sans-serif" font-weight="900" font-style="italic" font-size="17">LINUX</text>
+                </svg>
+              </div>
             </div>
           </div>
+        </section>
 
-        </div>
+        <!-- VIEW 3: ABOUT (CONFIDANT PROFILE) -->
+        <section class="p5-view" id="view-about" data-panel="about" hidden>
+          <div class="p5-view-header">
+            <span class="p5-view-kicker">CONFIDANT DOSSIER</span>
+            <h1 id="p5-panel-heading-about" class="p5-view-title" tabindex="-1">ABOUT VEDH</h1>
+            <p class="p5-view-sub" id="p5-about-tagline"></p>
+          </div>
 
-        <!-- Controls: Play/Pause Audio Synthesizer & Spotify Link -->
-        <div class="music-controls">
-          <button type="button" class="play-pause-btn" id="play-pause-btn" aria-label="Play or pause current song on repeat">
-            <span id="play-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            </span>
-            <span id="pause-icon" style="display: none;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-            </span>
-          </button>
+          <div class="p5-about-layout">
+            <!-- Confidant Card -->
+            <aside class="p5-confidant-card">
+              <div class="p5-confidant-portrait-box">
+                <img
+                  id="p5-about-photo"
+                  src="assets/profile/vedh-p5.webp"
+                  alt="Portrait of Vedh Jayesh Naik"
+                  width="420"
+                  height="458"
+                  fetchpriority="low"
+                  loading="lazy"
+                >
+                <button type="button" class="p5-photo-toggle" id="p5-photo-toggle">SHOW REAL PHOTO</button>
+              </div>
 
-          <a href="https://open.spotify.com" id="spotify-link" class="spotify-badge-link" target="_blank" rel="noopener noreferrer">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-            <span>Listen on Spotify</span>
-          </a>
-        </div>
+              <div class="p5-confidant-meta">
+                <div class="p5-status-pill" id="p5-status-pill">OPEN TO INTERNSHIPS</div>
+                <h2 class="p5-confidant-name" id="p5-confidant-name">VEDH JAYESH NAIK</h2>
+                <p class="p5-confidant-loc" id="p5-confidant-loc"></p>
+                <div class="p5-social-stack" id="p5-about-socials"></div>
+              </div>
+            </aside>
+
+            <!-- Narrative, Education & Quotes -->
+            <div class="p5-about-details">
+              <div class="p5-dossier-box">
+                <h2 class="p5-col-banner">BACKGROUND</h2>
+                <div class="p5-intro-copy" id="p5-intro-copy"></div>
+              </div>
+
+              <div class="p5-dossier-box">
+                <h2 class="p5-col-banner p5-col-banner-white">EDUCATION</h2>
+                <div class="p5-edu-list" id="p5-edu-list"></div>
+              </div>
+
+              <div class="p5-dossier-box">
+                <h2 class="p5-col-banner">GUIDING LINES</h2>
+                <div class="p5-quotes-row" id="p5-quotes-row"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: CONTACT (SEND A CALLING CARD) -->
+        <section class="p5-view" id="view-contact" data-panel="contact" hidden>
+          <div class="p5-view-header">
+            <span class="p5-view-kicker">PHANTOM DISPATCH</span>
+            <h1 id="p5-panel-heading-contact" class="p5-view-title" tabindex="-1">SEND A CALLING CARD</h1>
+            <p class="p5-view-sub">Hiring for an internship, working on something interesting, or want to discuss a project? Reach out directly.</p>
+          </div>
+
+          <div class="p5-contact-layout">
+            <!-- Direct Dispatch Card -->
+            <div class="p5-calling-card-info">
+              <div class="p5-calling-stamp">TAKE YOUR PICK</div>
+              <p class="p5-calling-lead">Direct email or social channels — fastest way to get in touch with Vedh.</p>
+
+              <div class="p5-email-strip">
+                <span class="p5-email-value" id="p5-contact-email">vedh1440@gmail.com</span>
+                <button type="button" class="p5-copy-btn" id="p5-copy-email">COPY EMAIL</button>
+              </div>
+
+              <div class="p5-social-stack" id="p5-contact-socials"></div>
+            </div>
+
+            <!-- Accessible Contact Form (Modern Web Guidance :user-invalid + aria-invalid) -->
+            <form class="p5-contact-form" id="p5-contact-form" novalidate>
+              <div class="p5-field">
+                <label for="p5-name" class="p5-label">YOUR NAME</label>
+                <span id="p5-name-hint" class="p5-hint">Full name or organization</span>
+                <input
+                  type="text"
+                  id="p5-name"
+                  name="name"
+                  class="p5-input"
+                  required
+                  minlength="2"
+                  autocomplete="name"
+                  aria-describedby="p5-name-hint"
+                  data-error="p5-name-error"
+                  placeholder="e.g. Priya Sharma"
+                >
+                <div id="p5-name-error" class="p5-error-msg">
+                  <span role="img" aria-label="Error">!</span> Please enter your name (at least 2 characters).
+                </div>
+              </div>
+
+              <div class="p5-field">
+                <label for="p5-email" class="p5-label">YOUR EMAIL</label>
+                <span id="p5-email-hint" class="p5-hint">Format: you@example.com</span>
+                <input
+                  type="email"
+                  id="p5-email"
+                  name="email"
+                  class="p5-input"
+                  required
+                  autocomplete="email"
+                  aria-describedby="p5-email-hint"
+                  data-error="p5-email-error"
+                  placeholder="you@example.com"
+                >
+                <div id="p5-email-error" class="p5-error-msg">
+                  <span role="img" aria-label="Error">!</span> Enter a valid email address in the format you@example.com.
+                </div>
+              </div>
+
+              <div class="p5-field">
+                <label for="p5-message" class="p5-label">MESSAGE</label>
+                <span id="p5-message-hint" class="p5-hint">Role details, project idea, or question</span>
+                <textarea
+                  id="p5-message"
+                  name="message"
+                  class="p5-textarea"
+                  rows="4"
+                  required
+                  minlength="10"
+                  aria-describedby="p5-message-hint"
+                  data-error="p5-message-error"
+                  placeholder="Write your calling card..."
+                ></textarea>
+                <div id="p5-message-error" class="p5-error-msg">
+                  <span role="img" aria-label="Error">!</span> Please write a short message (at least 10 characters).
+                </div>
+              </div>
+
+              <div class="p5-form-actions">
+                <button type="submit" class="p5-submit-btn">
+                  <span>DISPATCH CALLING CARD</span>
+                </button>
+              </div>
+
+              <div id="p5-form-status" class="p5-form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </section>
+
       </div>
-
-      <!-- Bottom Row: Copyright -->
-      <div class="footer-bottom">
-        <div>&copy; 2026 Vedh Jayesh Naik.</div>
-      </div>
-
     </div>
-  </footer>
+  </dialog>
 
-  <!-- Toast Notification Box -->
-  <div class="toast-notice" id="toast-notice" role="status" aria-live="polite"></div>
+  <!-- Toast Notification -->
+  <div id="p5-toast" class="p5-toast" role="status" aria-live="polite"></div>
 
-  <!-- Scripts -->
+  <!-- Screen Reader Form Error Announcer -->
+  <div id="p5-sr-announcer" class="visually-hidden" aria-live="polite"></div>
+
   <script src="data/content.js"></script>
   <script src="script.js"></script>
 </body>

@@ -1,6 +1,6 @@
-# Vedh Jayesh Naik — Personal Portfolio
+# VEDH — Computer Engineer (Persona 5 2D Game UI Portfolio)
 
-An authentic, editorial personal portfolio for **Vedh Jayesh Naik** (Computer Science & Engineering student, ITM Kharghar). Designed with a publication-grade design system, clean web standards, and interactive features.
+A full-bleed 2D Persona 5–styled developer portfolio for **Vedh Jayesh Naik** (Computer Science & Engineering student at ITM Kharghar). Built with pure semantic HTML5, modern CSS, inline vector SVGs, and zero-dependency vanilla JavaScript.
 
 Live on Vercel: [https://vedh-portfolio.vercel.app/](https://vedh-portfolio.vercel.app/)
 
@@ -8,57 +8,27 @@ Live on Vercel: [https://vedh-portfolio.vercel.app/](https://vedh-portfolio.verc
 
 ## Key Features
 
-1. **Signature "Current Song on Repeat" Audio Player Widget**:
-   - Located in the footer with a spinning vinyl record animation, dancing soundwave equalizer, track information, and Spotify links.
-   - Built with an interactive **Web Audio API synthesizer** generating warm ambient chord progressions directly in the browser with zero external MP3 dependencies.
-
-2. **Editorial Typography & Visual Hierarchy**:
-   - Built with **Newsreader** (editorial serif) and **Plus Jakarta Sans** (contemporary sans-serif).
-   - Warm parchment palette in Light Mode (`#fbfaf8`) and obsidian paper in Dark Mode (`#111113`).
-   - Clean literary drop caps and generous white space.
-
-3. **"My Projects (both serious and fun!)"**:
-   - Filterable projects grid (Technical & Systems, Creative & Media).
-   - Role badges, impact metrics, technical stacks, and direct repository/platform links.
-
-4. **Chronological Resume & Credentials**:
-   - High-signal track record highlighting education, leadership, and experience.
-   - Direct PDF resume download support.
-
-5. **Currently Learning**:
-   - Current focus areas: cloud, security, and full-stack web.
-
-6. **Zero Dependencies & Blazing Performance**:
-   - 100% semantic HTML5, modern CSS3 variables, and clean vanilla JavaScript (ES6+).
-   - Zero build step, instant deployment on Vercel.
+- **Full-Bleed 2D Game Menu Screen**: High-contrast crimson red (`#E60012`), pitch-black diagonal slashes, comic halftone dot wedges, angular white speed shards, overlapping starbursts, ransom-note `VEDH` cutout typography, angled `PROJECTS / SKILLS / ABOUT / CONTACT` menu banners, and corner `CONFIDANT` / `PHANTOM` badges.
+- **Interactive Persona 5 Sub-Screens**: Native `<dialog>` modal sub-screens with View Transitions API slash cuts, keyboard navigation (`ArrowUp`/`ArrowDown`/`Enter`/`Esc`), and hash routing (`#projects`, `#skills`, `#about`, `#contact`).
+- **Verified Portfolio Content**:
+  - **Projects**: SportXtreme Events Platform, Right Raise (SIH 2024 · PS 1613), Networks & Environment Lab, TwinCore, FacilityOps, HaulTrack, Marketing Campaign Response Prediction, and C++ DSA.
+  - **Skills**: Programming, Web Development, Cybersecurity, Cloud & Tools, Languages, and Currently Learning tracks.
+  - **About (Confidant Dossier)**: Bio, Education timeline, Guiding Lines, and a P5 Art / Real Photo toggle.
+  - **Contact (Calling Card)**: One-click email copy and accessible contact form with deferred `:user-invalid` validation.
+- **Synthesized Retro UI SFX**: Built-in Web Audio API menu hover, confirm, and back sound effects with an instant `SFX: ON / OFF` toggle.
 
 ---
 
 ## Local Development
 
-Run the portfolio locally with any static web server:
-
 ```bash
-# Python 3
 python3 -m http.server 3000
-
-# or Node.js
-npx serve .
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
----
-
-## Deployment to Vercel
+## Deployment
 
 ```bash
-# Deploy to production
 vercel --prod
 ```
-
----
-
-## License
-
-Code and editorial design &copy; 2026 Vedh Jayesh Naik.
