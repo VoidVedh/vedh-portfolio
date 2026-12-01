@@ -2,8 +2,7 @@
  * data/content.js
  * ---------------------------------------------------------------
  * Portfolio Dataset — Vedh Jayesh Naik
- * Every claim here is verifiable against assets/resume.pdf or a
- * public repository at https://github.com/VoidVedh.
+ * Verified against public repositories at https://github.com/VoidVedh.
  * ---------------------------------------------------------------
  */
 
@@ -48,15 +47,6 @@ const PORTFOLIO_PROFILES = {
         author: "Steve Jobs"
       }
     ],
-    song: {
-      title: "Resonance",
-      artist: "HOME",
-      album: "Odyssey",
-      note: "Coding soundtrack",
-      spotifyUrl: "https://open.spotify.com/search/HOME%20Resonance",
-      bpm: 85,
-      frequencyNotes: [220, 261.63, 329.63, 392, 440, 523.25]
-    },
     projects: [
       {
         id: "chatapp",
