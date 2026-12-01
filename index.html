@@ -51,61 +51,69 @@
         <!-- Reusable Nested Outlined Comic 5-Point Star -->
         <g id="p5-comic-star">
           <polygon points="0,-62 15,-20 60,-18 24,10 38,54 0,28 -38,54 -24,10 -60,-18 -15,-20" fill="#0B0B0D"/>
-          <polygon points="0,-48 11,-15 46,-14 18,8 29,41 0,21 -29,41 -18,8 -46,-14 -11,-15" fill="#E60012"/>
+          <polygon points="0,-48 11,-15 46,-14 18,8 29,41 0,21 -29,41 -18,8 -46,-14 -11,-15" fill="var(--p5-red)"/>
           <polygon points="0,-35 8,-11 33,-10 13,6 21,30 0,15 -21,30 -13,6 -33,-10 -8,-11" fill="#0B0B0D"/>
-          <polygon points="0,-21 5,-7 20,-6 8,3 12,18 0,9 -12,18 -8,3 -20,-6 -5,-7" fill="#E60012"/>
+          <polygon points="0,-21 5,-7 20,-6 8,3 12,18 0,9 -12,18 -8,3 -20,-6 -5,-7" fill="var(--p5-red)"/>
         </g>
 
         <!-- Reusable White-Edged Star -->
         <g id="p5-comic-star-white">
           <polygon points="0,-64 16,-21 62,-19 25,11 39,56 0,29 -39,56 -25,11 -62,-19 -16,-21" fill="#0B0B0D"/>
           <polygon points="0,-50 12,-16 48,-15 19,8 30,43 0,22 -30,43 -19,8 -48,-15 -12,-16" fill="#FFFFFF"/>
-          <polygon points="0,-36 9,-12 34,-11 14,6 21,31 0,16 -21,31 -14,6 -34,-11 -9,-12" fill="#E60012"/>
+          <polygon points="0,-36 9,-12 34,-11 14,6 21,31 0,16 -21,31 -14,6 -34,-11 -9,-12" fill="var(--p5-red)"/>
           <polygon points="0,-22 5,-7 21,-6 8,4 13,19 0,10 -13,19 -8,4 -21,-6 -5,-7" fill="#0B0B0D"/>
         </g>
       </defs>
 
-      <!-- Solid Crimson Base (#E60012) -->
-      <rect width="1600" height="900" fill="#E60012"/>
+      <!-- Solid Theme Base (Default Persona 5 Crimson #E60012) -->
+      <rect width="1600" height="900" fill="var(--p5-red)"/>
 
       <!-- Diagonal Comic Halftone Dot Wedges -->
-      <polygon points="0,0 590,0 0,720" fill="url(#p5-halftone)" opacity="0.92"/>
-      <polygon points="0,660 290,900 0,900" fill="url(#p5-halftone-fine)" opacity="0.88"/>
-      <polygon points="1240,900 1600,590 1600,900" fill="url(#p5-halftone)" opacity="0.88"/>
+      <g class="p5-bg-halftones">
+        <polygon points="0,0 590,0 0,720" fill="url(#p5-halftone)" opacity="0.92"/>
+        <polygon points="0,660 290,900 0,900" fill="url(#p5-halftone-fine)" opacity="0.88"/>
+        <polygon points="1240,900 1600,590 1600,900" fill="url(#p5-halftone)" opacity="0.88"/>
+      </g>
 
-      <!-- Left-Side Jagged Pitch-Black Diagonal Slashes -->
-      <polygon points="0,165 315,0 375,0 0,235" fill="#0B0B0D"/>
-      <polygon points="0,285 430,0 455,0 0,315" fill="#0B0B0D"/>
-      <polygon points="0,695 365,455 375,470 0,750" fill="#0B0B0D"/>
-      <polygon points="0,780 285,590 295,602 0,815" fill="#0B0B0D"/>
+      <!-- Kinetic Pitch-Black Diagonal Slash Beams -->
+      <g class="p5-bg-slashes" id="p5-bg-slashes">
+        <polygon points="0,165 315,0 375,0 0,235" fill="#0B0B0D"/>
+        <polygon points="0,285 430,0 455,0 0,315" fill="#0B0B0D"/>
+        <polygon points="0,695 365,455 375,470 0,750" fill="#0B0B0D"/>
+        <polygon points="0,780 285,590 295,602 0,815" fill="#0B0B0D"/>
 
-      <!-- Center Sweeping Diagonal Slash Beams (Separating Menu & Portrait) -->
-      <polygon points="735,0 818,0 595,215 568,198" fill="#0B0B0D"/>
-      <polygon points="842,0 874,0 605,270 586,256" fill="#0B0B0D"/>
-      <polygon points="565,900 668,900 1050,455 1008,438" fill="#0B0B0D"/>
-      <polygon points="695,900 740,900 1110,480 1082,465" fill="#0B0B0D"/>
-      <polygon points="502,900 536,900 845,565 822,555" fill="#0B0B0D"/>
+        <!-- Center Sweeping Diagonal Slash Beams (Separating Menu & Portrait) -->
+        <polygon points="735,0 818,0 595,215 568,198" fill="#0B0B0D"/>
+        <polygon points="842,0 874,0 605,270 586,256" fill="#0B0B0D"/>
+        <polygon points="565,900 668,900 1050,455 1008,438" fill="#0B0B0D"/>
+        <polygon points="695,900 740,900 1110,480 1082,465" fill="#0B0B0D"/>
+        <polygon points="502,900 536,900 845,565 822,555" fill="#0B0B0D"/>
 
-      <!-- Bottom-Right Sweeping Diagonal Slashes -->
-      <polygon points="1340,900 1600,605 1600,675 1412,900" fill="#0B0B0D"/>
-      <polygon points="1485,900 1600,745 1600,785 1518,900" fill="#0B0B0D"/>
+        <!-- Bottom-Right Sweeping Diagonal Slashes -->
+        <polygon points="1340,900 1600,605 1600,675 1412,900" fill="#0B0B0D"/>
+        <polygon points="1485,900 1600,745 1600,785 1518,900" fill="#0B0B0D"/>
+      </g>
 
-      <!-- Scattered Background Outlined Stars (Matching Reference Positions) -->
-      <use href="#p5-comic-star" transform="translate(68, 62) scale(1.18) rotate(-14)"/>
-      <use href="#p5-comic-star" transform="translate(88, 476) scale(1.05) rotate(12)"/>
-      <use href="#p5-comic-star" transform="translate(185, 868) scale(1.25) rotate(-10)"/>
-      <use href="#p5-comic-star" transform="translate(882, 165) scale(0.75) rotate(-18)"/>
-      <use href="#p5-comic-star" transform="translate(1418, 206) scale(1.06) rotate(10)"/>
-      <use href="#p5-comic-star-white" transform="translate(1512, 392) scale(0.42) rotate(18)"/>
+      <!-- Scattered Background Outlined Stars (Kinetic Layer) -->
+      <g class="p5-bg-stars" id="p5-bg-stars">
+        <g class="p5-float-star p5-fs-1" transform="translate(68, 62)"><use href="#p5-comic-star" transform="scale(1.18) rotate(-14)"/></g>
+        <g class="p5-float-star p5-fs-2" transform="translate(88, 476)"><use href="#p5-comic-star" transform="scale(1.05) rotate(12)"/></g>
+        <g class="p5-float-star p5-fs-3" transform="translate(185, 868)"><use href="#p5-comic-star" transform="scale(1.25) rotate(-10)"/></g>
+        <g class="p5-float-star p5-fs-2" transform="translate(882, 165)"><use href="#p5-comic-star" transform="scale(0.75) rotate(-18)"/></g>
+        <g class="p5-float-star p5-fs-1" transform="translate(1418, 206)"><use href="#p5-comic-star" transform="scale(1.06) rotate(10)"/></g>
+        <g class="p5-float-star p5-fs-3" transform="translate(1512, 392)"><use href="#p5-comic-star-white" transform="scale(0.42) rotate(18)"/></g>
+      </g>
 
       <!-- Crisp Pure-White Angular Speed Shards / Polygon Fragments -->
-      <polygon points="710,115 760,82 828,178" fill="#FFFFFF"/>
-      <polygon points="722,182 786,204 745,212" fill="#FFFFFF"/>
-      <polygon points="665,568 740,596 672,586" fill="#FFFFFF"/>
-      <polygon points="656,635 724,638 674,655" fill="#FFFFFF"/>
-      <polygon points="1415,50 1474,34 1380,174" fill="#FFFFFF"/>
-      <polygon points="1508,224 1592,175 1598,208" fill="#FFFFFF"/>
-      <polygon points="1502,265 1564,256 1558,280" fill="#FFFFFF"/>
+      <g class="p5-bg-shards" id="p5-bg-shards">
+        <polygon points="710,115 760,82 828,178" fill="#FFFFFF"/>
+        <polygon points="722,182 786,204 745,212" fill="#FFFFFF"/>
+        <polygon points="665,568 740,596 672,586" fill="#FFFFFF"/>
+        <polygon points="656,635 724,638 674,655" fill="#FFFFFF"/>
+        <polygon points="1415,50 1474,34 1380,174" fill="#FFFFFF"/>
+        <polygon points="1508,224 1592,175 1598,208" fill="#FFFFFF"/>
+        <polygon points="1502,265 1564,256 1558,280" fill="#FFFFFF"/>
+      </g>
     </svg>
 
     <!-- Main 2-Column 2D Game Layout -->
@@ -192,10 +200,10 @@
             <!-- Secondary Overlapping Red/White/Black Star (Mid-Left of Neck) -->
             <g class="p5-star-midleft" transform="translate(182, 470) rotate(-14)">
               <polygon points="0,-185 48,-62 178,-58 75,26 114,152 0,76 -114,152 -75,26 -178,-58 -48,-62" fill="#0B0B0D"/>
-              <polygon points="0,-148 38,-49 142,-46 60,21 91,121 0,60 -91,121 -60,21 -142,-46 -38,-49" fill="#E60012"/>
+              <polygon points="0,-148 38,-49 142,-46 60,21 91,121 0,60 -91,121 -60,21 -142,-46 -38,-49" fill="var(--p5-red)"/>
               <polygon points="0,-116 30,-38 112,-36 47,16 71,95 0,47 -71,95 -47,16 -112,-36 -30,-38" fill="#FFFFFF"/>
               <polygon points="0,-88 22,-29 84,-27 35,12 54,72 0,36 -54,72 -35,12 -84,-27 -22,-29" fill="#0B0B0D"/>
-              <polygon points="0,-54 14,-18 52,-17 22,7 33,44 0,22 -33,44 -22,7 -52,-17 -14,-18" fill="#E60012"/>
+              <polygon points="0,-54 14,-18 52,-17 22,7 33,44 0,22 -33,44 -22,7 -52,-17 -14,-18" fill="var(--p5-red)"/>
             </g>
 
             <!-- Lower-Left Overlapping Jagged White/Black Star -->
@@ -203,7 +211,7 @@
               <polygon points="0,-138 35,-46 132,-44 55,19 85,112 0,56 -85,112 -55,19 -132,-44 -35,-46" fill="#0B0B0D"/>
               <polygon points="0,-108 27,-36 104,-34 43,15 66,88 0,44 -66,88 -43,15 -104,-34 -27,-36" fill="#FFFFFF"/>
               <polygon points="0,-78 20,-26 75,-24 31,11 48,64 0,32 -48,64 -31,11 -75,-24 -20,-26" fill="#0B0B0D"/>
-              <polygon points="0,-46 12,-15 44,-14 18,6 28,37 0,19 -28,37 -18,6 -44,-14 -12,-15" fill="#E60012"/>
+              <polygon points="0,-46 12,-15 44,-14 18,6 28,37 0,19 -28,37 -18,6 -44,-14 -12,-15" fill="var(--p5-red)"/>
             </g>
 
             <!-- Right-Side Overlapping Star Peeking Past Shoulder -->
@@ -211,7 +219,7 @@
               <polygon points="0,-130 34,-44 126,-42 52,18 80,108 0,54 -80,108 -52,18 -126,-42 -34,-44" fill="#0B0B0D"/>
               <polygon points="0,-96 25,-32 92,-30 38,13 59,80 0,40 -59,80 -38,13 -92,-30 -25,-32" fill="#FFFFFF"/>
               <polygon points="0,-64 16,-21 62,-20 26,9 39,53 0,26 -39,53 -26,9 -62,-20 -16,-21" fill="#0B0B0D"/>
-              <polygon points="0,-38 10,-12 36,-11 15,5 23,31 0,15 -23,31 -15,5 -36,-11 -10,-12" fill="#E60012"/>
+              <polygon points="0,-38 10,-12 36,-11 15,5 23,31 0,15 -23,31 -15,5 -36,-11 -10,-12" fill="var(--p5-red)"/>
             </g>
           </svg>
 
@@ -257,12 +265,42 @@
       </picture>
     </button>
 
-    <!-- Minimal Persona 5 HUD Sound Toggle (Tucked Top-Center, Unobtrusive) -->
-    <div class="p5-hud-micro" aria-label="Interface Controls">
+    <!-- Top-Center Persona 5 HUD Controls: BG Theme, BG Motion Pause, UI SFX -->
+    <div class="p5-hud-micro" role="group" aria-label="Theme, Background, and Sound Controls">
+      <button type="button" class="p5-hud-chip" id="p5-bg-theme-btn" title="Switch Persona background theme palette">
+        <span>BG: P5 RED</span>
+      </button>
+      <button type="button" class="p5-hud-chip" id="p5-bg-motion-btn" title="Pause or resume background animation">
+        <span>PAUSE BG</span>
+      </button>
       <button type="button" class="p5-hud-chip" id="p5-sfx-toggle" aria-pressed="true" title="Toggle retro UI sound effects">
         <span>SFX: ON</span>
       </button>
     </div>
+
+    <!-- Bottom-Center Persona 5 Theme Song Deck (Acid-Jazz BGM Player) -->
+    <aside class="p5-bgm-deck" id="p5-bgm-deck" aria-label="Theme Song Player">
+      <button type="button" class="p5-bgm-play-btn" id="p5-bgm-play-btn" aria-label="Play Theme Song">
+        <span class="p5-bgm-icon" id="p5-bgm-icon" aria-hidden="true">▶</span>
+      </button>
+
+      <div class="p5-bgm-meta">
+        <span class="p5-bgm-kicker">
+          <span>THEME BGM</span>
+          <span class="p5-eq" id="p5-eq" aria-hidden="true">
+            <span class="p5-eq-bar"></span>
+            <span class="p5-eq-bar"></span>
+            <span class="p5-eq-bar"></span>
+            <span class="p5-eq-bar"></span>
+          </span>
+        </span>
+        <span class="p5-bgm-track" id="p5-bgm-track">PHANTOM GROOVE · ACID JAZZ</span>
+      </div>
+
+      <button type="button" class="p5-bgm-next-btn" id="p5-bgm-next-btn" aria-label="Switch theme track" title="Next Theme Track">
+        <span>NEXT ⏭</span>
+      </button>
+    </aside>
 
   </main>
 
@@ -272,8 +310,32 @@
        ======================================================================= -->
   <dialog id="p5-panel-dialog" class="p5-dialog" aria-labelledby="p5-panel-heading">
 
-    <!-- Subtle Vector Diagonal Accent Backdrop Inside Sub-Screen -->
-    <div class="p5-panel-bg" aria-hidden="true"></div>
+    <!-- Upgraded Kinetic 2D Persona 5 Sub-Screen Vector Background -->
+    <div class="p5-panel-bg" aria-hidden="true">
+      <svg class="p5-panel-bg-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <defs>
+          <pattern id="p5-panel-dots" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+            <circle cx="5" cy="5" r="2.6" fill="#202029"/>
+          </pattern>
+        </defs>
+        <rect width="1600" height="900" fill="#0B0B0D"/>
+        <rect width="1600" height="900" fill="url(#p5-panel-dots)"/>
+        <!-- Dramatic Diagonal Accent Slashes -->
+        <polygon points="0,0 560,0 0,255" fill="var(--p5-red)"/>
+        <polygon points="0,275 615,0 645,0 0,300" fill="#FFFFFF" opacity="0.9"/>
+        <polygon points="1600,900 1020,900 1600,595" fill="var(--p5-red)"/>
+        <polygon points="1600,570 960,900 990,900 1600,592" fill="#FFFFFF" opacity="0.85"/>
+        <!-- Subtle Comic Stars in Sub-Screen Corners -->
+        <g class="p5-float-star p5-fs-1" transform="translate(1505, 130) scale(0.88) rotate(14)">
+          <polygon points="0,-62 15,-20 60,-18 24,10 38,54 0,28 -38,54 -24,10 -60,-18 -15,-20" fill="var(--p5-red)"/>
+          <polygon points="0,-42 10,-14 40,-12 16,7 25,36 0,19 -25,36 -16,7 -40,-12 -10,-14" fill="#0B0B0D"/>
+        </g>
+        <g class="p5-float-star p5-fs-2" transform="translate(92, 790) scale(0.96) rotate(-18)">
+          <polygon points="0,-62 15,-20 60,-18 24,10 38,54 0,28 -38,54 -24,10 -60,-18 -15,-20" fill="var(--p5-red)"/>
+          <polygon points="0,-42 10,-14 40,-12 16,7 25,36 0,19 -25,36 -16,7 -40,-12 -10,-14" fill="#0B0B0D"/>
+        </g>
+      </svg>
+    </div>
 
     <div class="p5-panel-shell">
       <!-- Top In-Game HUD Header Bar -->
@@ -282,6 +344,9 @@
           <button type="button" class="p5-back-btn" id="p5-back-btn" autofocus>
             <span class="p5-keycap">ESC</span>
             <span>MAIN MENU</span>
+          </button>
+          <button type="button" class="p5-hud-chip p5-sub-bgm-btn" id="p5-sub-bgm-btn" aria-label="Play Theme Song">
+            <span>♪ PLAY BGM</span>
           </button>
         </div>
 

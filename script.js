@@ -24,6 +24,13 @@
   const subTabs = Array.from(document.querySelectorAll('.p5-subtab'));
   const views = Array.from(document.querySelectorAll('.p5-view'));
   const sfxToggleBtn = document.getElementById('p5-sfx-toggle');
+  const bgThemeBtn = document.getElementById('p5-bg-theme-btn');
+  const bgMotionBtn = document.getElementById('p5-bg-motion-btn');
+  const bgmPlayBtn = document.getElementById('p5-bgm-play-btn');
+  const bgmIconEl = document.getElementById('p5-bgm-icon');
+  const bgmTrackEl = document.getElementById('p5-bgm-track');
+  const bgmNextBtn = document.getElementById('p5-bgm-next-btn');
+  const subBgmBtn = document.getElementById('p5-sub-bgm-btn');
   const toastEl = document.getElementById('p5-toast');
   const srAnnouncer = document.getElementById('p5-sr-announcer');
 
@@ -53,14 +60,27 @@
   let activeSubView = null;
   let showingRealPhoto = false;
   let sfxEnabled = true;
+  let isBgPaused = false;
+  let isBgmPlaying = false;
+  let currentTrackIndex = 0;
+  let bgmTimer = null;
+  let bgmStep = 0;
+  let bgmMasterGain = null;
+  let noiseBuffer = null;
   let audioCtx = null;
   let toastTimer = null;
 
+  const BG_THEMES = [
+    { id: 'p5', label: 'BG: P5 RED' },
+    { id: 'p3', label: 'BG: P3 BLUE' },
+    { id: 'p4', label: 'BG: P4 GOLD' }
+  ];
+  let currentBgThemeIdx = 0;
+
   // =========================================================================
-  // Synthesized Persona 5-Style UI Sound Effects (Zero external audio files)
+  // Shared Web Audio Context & Synthesized Persona 5-Style UI SFX
   // =========================================================================
   function getAudioCtx() {
-    if (!sfxEnabled) return null;
     try {
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
@@ -627,6 +647,62 @@
       });
     }
 
+    // BG Theme Palette Cycler (P5 RED -> P3 BLUE -> P4 GOLD)
+    if (bgThemeBtn) {
+      bgThemeBtn.addEventListener('click', () => {
+        currentBgThemeIdx = (currentBgThemeIdx + 1) % BG_THEMES.length;
+        applyBgTheme(BG_THEMES[currentBgThemeIdx].id);
+        playSfx('confirm');
+        showToast(`THEME: ${BG_THEMES[currentBgThemeIdx].label.replace('BG: ', '')}`);
+      });
+    }
+
+    // BG Motion Pause/Resume Control (WCAG 2.2.2)
+    if (bgMotionBtn) {
+      bgMotionBtn.addEventListener('click', () => {
+        isBgPaused = !isBgPaused;
+        document.body.classList.toggle('is-bg-paused', isBgPaused);
+        bgMotionBtn.querySelector('span').textContent = isBgPaused ? 'PLAY BG' : 'PAUSE BG';
+        if (isBgPaused) {
+          document.documentElement.style.setProperty('--px', '0px');
+          document.documentElement.style.setProperty('--py', '0px');
+        }
+        playSfx('hover');
+      });
+    }
+
+    // Theme Song Deck Controls (Main Menu + Sub-Screen Synced)
+    if (bgmPlayBtn) {
+      bgmPlayBtn.addEventListener('click', toggleBgm);
+    }
+    if (subBgmBtn) {
+      subBgmBtn.addEventListener('click', toggleBgm);
+    }
+    if (bgmNextBtn) {
+      bgmNextBtn.addEventListener('click', nextBgmTrack);
+    }
+
+    // Subtle 2D Kinetic Background Pointer Parallax (Desktop, Compositor-Only)
+    let rafPending = false;
+    let targetPx = 0;
+    let targetPy = 0;
+    window.addEventListener('pointermove', (e) => {
+      if (isBgPaused || (dialogEl && dialogEl.open)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const nx = (e.clientX / window.innerWidth) - 0.5;
+      const ny = (e.clientY / window.innerHeight) - 0.5;
+      targetPx = nx * 18;
+      targetPy = ny * 14;
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(() => {
+          document.documentElement.style.setProperty('--px', `${targetPx.toFixed(1)}px`);
+          document.documentElement.style.setProperty('--py', `${targetPy.toFixed(1)}px`);
+          rafPending = false;
+        });
+      }
+    }, { passive: true });
+
     // Persona 5 Main Menu Keyboard Arrow Navigation (Up/Down/Enter)
     document.addEventListener('keydown', (e) => {
       if (dialogEl && dialogEl.open) return;
@@ -655,6 +731,353 @@
   }
 
   // =========================================================================
+  // Persona 5 Acid-Jazz / Funk Theme Song Synthesizer (Web Audio API)
+  // Zero external MP3 dependencies · 3 Original Switchable Loops
+  // =========================================================================
+  const BGM_TRACKS = [
+    {
+      name: 'PHANTOM GROOVE · ACID JAZZ',
+      bpm: 116,
+      swing: 0.14,
+      chords: [
+        [293.66, 349.23, 440.00, 523.25, 659.25], // Dm9
+        [196.00, 293.66, 349.23, 440.00, 587.33], // G13
+        [233.08, 293.66, 349.23, 440.00, 523.25], // Bbmaj9
+        [220.00, 277.18, 392.00, 523.25, 659.25]  // A7#9
+      ],
+      chordSteps: [0, 6, 10, 14],
+      bass: [
+        73.42, 0, 73.42, 110.00, 0, 130.81, 146.83, 0, 130.81, 0, 110.00, 0, 98.00, 0, 87.31, 98.00,
+        98.00, 0, 98.00, 146.83, 0, 174.61, 196.00, 0, 174.61, 0, 146.83, 0, 130.81, 0, 110.00, 116.54,
+        116.54, 0, 116.54, 174.61, 0, 220.00, 174.61, 0, 146.83, 0, 130.81, 0, 116.54, 0, 110.00, 0,
+        110.00, 0, 130.81, 0, 146.83, 0, 164.81, 196.00, 220.00, 0, 196.00, 164.81, 130.81, 0, 98.00, 82.41
+      ],
+      lead: [
+        0, 0, 587.33, 0, 659.25, 0, 698.46, 0, 659.25, 587.33, 523.25, 0, 440.00, 0, 0, 0,
+        0, 0, 523.25, 0, 587.33, 0, 659.25, 0, 783.99, 0, 698.46, 0, 659.25, 0, 587.33, 0,
+        0, 0, 587.33, 0, 698.46, 0, 880.00, 0, 783.99, 698.46, 659.25, 0, 587.33, 0, 0, 0,
+        0, 0, 523.25, 587.33, 659.25, 0, 783.99, 0, 880.00, 0, 783.99, 659.25, 587.33, 0, 523.25, 0
+      ],
+      leadType: 'triangle',
+      energy: 'funk'
+    },
+    {
+      name: 'BENEATH THE CODE · LO-FI JAZZ',
+      bpm: 84,
+      swing: 0.18,
+      chords: [
+        [329.63, 392.00, 493.88, 587.33, 739.99], // Em9
+        [220.00, 329.63, 392.00, 493.88, 659.25], // A13
+        [261.63, 329.63, 392.00, 493.88, 587.33], // Cmaj9
+        [246.94, 311.13, 440.00, 523.25, 659.25]  // B7b9
+      ],
+      chordSteps: [0, 7, 12],
+      bass: [
+        82.41, 0, 0, 0, 123.47, 0, 0, 98.00, 0, 0, 110.00, 0, 123.47, 0, 98.00, 0,
+        110.00, 0, 0, 0, 164.81, 0, 0, 146.83, 0, 0, 130.81, 0, 110.00, 0, 123.47, 0,
+        130.81, 0, 0, 0, 164.81, 0, 0, 196.00, 0, 0, 164.81, 0, 146.83, 0, 130.81, 0,
+        123.47, 0, 0, 0, 146.83, 0, 0, 164.81, 0, 0, 146.83, 0, 123.47, 0, 98.00, 0
+      ],
+      lead: [
+        0, 0, 0, 0, 659.25, 0, 587.33, 0, 493.88, 0, 0, 0, 587.33, 0, 0, 0,
+        0, 0, 0, 0, 739.99, 0, 659.25, 0, 587.33, 0, 0, 0, 493.88, 0, 0, 0,
+        0, 0, 0, 0, 587.33, 0, 659.25, 0, 783.99, 0, 0, 0, 659.25, 0, 0, 0,
+        0, 0, 0, 0, 587.33, 0, 493.88, 0, 440.00, 0, 0, 0, 493.88, 0, 0, 0
+      ],
+      leadType: 'sine',
+      energy: 'chill'
+    },
+    {
+      name: 'VELVET OVERDRIVE · BATTLE FUNK',
+      bpm: 130,
+      swing: 0.08,
+      chords: [
+        [261.63, 311.13, 392.00, 466.16, 587.33], // Cm9
+        [349.23, 415.30, 523.25, 622.25, 783.99], // Fm9
+        [207.65, 261.63, 311.13, 392.00, 466.16], // Abmaj7
+        [196.00, 246.94, 349.23, 466.16, 587.33]  // G7#9
+      ],
+      chordSteps: [0, 3, 6, 10, 14],
+      bass: [
+        65.41, 130.81, 65.41, 0, 77.78, 0, 98.00, 116.54, 130.81, 0, 116.54, 98.00, 77.78, 0, 98.00, 0,
+        87.31, 174.61, 87.31, 0, 103.83, 0, 130.81, 155.56, 174.61, 0, 155.56, 130.81, 103.83, 0, 98.00, 0,
+        103.83, 207.65, 103.83, 0, 130.81, 0, 155.56, 0, 130.81, 0, 116.54, 0, 103.83, 0, 98.00, 0,
+        98.00, 196.00, 98.00, 0, 116.54, 0, 123.47, 0, 146.83, 0, 174.61, 146.83, 123.47, 0, 98.00, 73.42
+      ],
+      lead: [
+        523.25, 0, 622.25, 0, 698.46, 0, 783.99, 0, 698.46, 622.25, 587.33, 0, 523.25, 0, 466.16, 0,
+        698.46, 0, 783.99, 0, 830.61, 0, 783.99, 0, 698.46, 0, 622.25, 0, 587.33, 0, 523.25, 0,
+        622.25, 0, 698.46, 0, 783.99, 0, 932.33, 0, 783.99, 698.46, 622.25, 0, 523.25, 0, 0, 0,
+        587.33, 0, 698.46, 0, 783.99, 0, 932.33, 987.77, 1046.5, 0, 932.33, 783.99, 698.46, 0, 587.33, 0
+      ],
+      leadType: 'sawtooth',
+      energy: 'battle'
+    }
+  ];
+
+  function ensureNoiseBuffer(ctx) {
+    if (noiseBuffer && noiseBuffer.sampleRate === ctx.sampleRate) return noiseBuffer;
+    const len = Math.floor(ctx.sampleRate * 0.25);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    noiseBuffer = buf;
+    return buf;
+  }
+
+  function synthKick(ctx, dest, t, vol = 0.28) {
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(140, t);
+    osc.frequency.exponentialRampToValueAtTime(42, t + 0.11);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+    osc.connect(g);
+    g.connect(dest);
+    osc.start(t);
+    osc.stop(t + 0.2);
+  }
+
+  function synthSnare(ctx, dest, t, chill = false) {
+    const src = ctx.createBufferSource();
+    src.buffer = ensureNoiseBuffer(ctx);
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(chill ? 1600 : 2200, t);
+    filter.Q.setValueAtTime(1.1, t);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(chill ? 0.08 : 0.13, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + (chill ? 0.11 : 0.14));
+    src.connect(filter);
+    filter.connect(g);
+    g.connect(dest);
+    src.start(t);
+    src.stop(t + 0.16);
+
+    const body = ctx.createOscillator();
+    const bg = ctx.createGain();
+    body.type = 'triangle';
+    body.frequency.setValueAtTime(195, t);
+    body.frequency.exponentialRampToValueAtTime(110, t + 0.06);
+    bg.gain.setValueAtTime(chill ? 0.06 : 0.11, t);
+    bg.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+    body.connect(bg);
+    bg.connect(dest);
+    body.start(t);
+    body.stop(t + 0.09);
+  }
+
+  function synthHat(ctx, dest, t, open = false, vol = 0.045) {
+    const src = ctx.createBufferSource();
+    src.buffer = ensureNoiseBuffer(ctx);
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'highpass';
+    filter.frequency.setValueAtTime(6800, t);
+    const g = ctx.createGain();
+    const dur = open ? 0.13 : 0.04;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    src.connect(filter);
+    filter.connect(g);
+    g.connect(dest);
+    src.start(t);
+    src.stop(t + dur + 0.02);
+  }
+
+  function synthRhodesChord(ctx, dest, freqs, t, dur, chill = false) {
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(chill ? 1450 : 2100, t);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.linearRampToValueAtTime(chill ? 0.065 : 0.055, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    filter.connect(g);
+    g.connect(dest);
+
+    freqs.forEach((f) => {
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f, t);
+      osc.connect(filter);
+      osc.start(t);
+      osc.stop(t + dur + 0.03);
+
+      // Electric piano tine harmonic shimmer
+      const tine = ctx.createOscillator();
+      const tg = ctx.createGain();
+      tine.type = 'triangle';
+      tine.frequency.setValueAtTime(f * 2, t);
+      tg.gain.setValueAtTime(0.18, t);
+      tg.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+      tine.connect(tg);
+      tg.connect(filter);
+      tine.start(t);
+      tine.stop(t + 0.16);
+    });
+  }
+
+  function synthFunkBass(ctx, dest, freq, t, dur, chill = false) {
+    const osc = ctx.createOscillator();
+    const filter = ctx.createBiquadFilter();
+    const g = ctx.createGain();
+    osc.type = chill ? 'sine' : 'sawtooth';
+    osc.frequency.setValueAtTime(freq, t);
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(chill ? 360 : 720, t);
+    filter.frequency.exponentialRampToValueAtTime(chill ? 220 : 260, t + dur);
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.linearRampToValueAtTime(chill ? 0.2 : 0.15, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(filter);
+    filter.connect(g);
+    g.connect(dest);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  }
+
+  function synthLeadNote(ctx, dest, freq, t, dur, waveType) {
+    const osc = ctx.createOscillator();
+    const filter = ctx.createBiquadFilter();
+    const g = ctx.createGain();
+    osc.type = waveType;
+    osc.frequency.setValueAtTime(freq, t);
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(waveType === 'sawtooth' ? 1900 : 2400, t);
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.linearRampToValueAtTime(waveType === 'sawtooth' ? 0.048 : 0.065, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(filter);
+    filter.connect(g);
+    g.connect(dest);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  }
+
+  function playBgmStep() {
+    if (!isBgmPlaying) return;
+    const ctx = getAudioCtx();
+    if (!ctx || !bgmMasterGain) return;
+
+    const track = BGM_TRACKS[currentTrackIndex];
+    const stepDur = (60 / track.bpm) / 4; // 16th-note duration
+    const bar = Math.floor((bgmStep % 64) / 16);
+    const inBar = bgmStep % 16;
+    const isOff16th = inBar % 2 === 1;
+    const swingOffset = isOff16th ? stepDur * track.swing : 0;
+    const t = ctx.currentTime + 0.02 + swingOffset;
+    const chill = track.energy === 'chill';
+
+    // Drums
+    if (track.energy === 'battle') {
+      if (inBar === 0 || inBar === 4 || inBar === 8 || inBar === 12 || inBar === 14) synthKick(ctx, bgmMasterGain, t, 0.28);
+      if (inBar === 4 || inBar === 12) synthSnare(ctx, bgmMasterGain, t, false);
+      if (inBar % 2 === 0) synthHat(ctx, bgmMasterGain, t, inBar === 10, 0.048);
+    } else if (track.energy === 'chill') {
+      if (inBar === 0 || inBar === 10) synthKick(ctx, bgmMasterGain, t, 0.2);
+      if (inBar === 4 || inBar === 12) synthSnare(ctx, bgmMasterGain, t, true);
+      if (inBar % 2 === 0) synthHat(ctx, bgmMasterGain, t, inBar === 14, 0.026);
+    } else {
+      // Classic Persona 5 acid-jazz funk groove
+      if (inBar === 0 || inBar === 7 || inBar === 10) synthKick(ctx, bgmMasterGain, t, 0.25);
+      if (inBar === 4 || inBar === 12) synthSnare(ctx, bgmMasterGain, t, false);
+      if (inBar % 2 === 0 || inBar === 15) synthHat(ctx, bgmMasterGain, t, inBar === 6 || inBar === 14, 0.04);
+    }
+
+    // Rhodes Jazz Chords
+    if (track.chordSteps.includes(inBar)) {
+      synthRhodesChord(ctx, bgmMasterGain, track.chords[bar], t, stepDur * (chill ? 5.5 : 3.2), chill);
+    }
+
+    // Bassline
+    const bassFreq = track.bass[bgmStep % 64];
+    if (bassFreq > 0) {
+      synthFunkBass(ctx, bgmMasterGain, bassFreq, t, stepDur * (chill ? 2.6 : 1.7), chill);
+    }
+
+    // Melodic Riff
+    const leadFreq = track.lead[bgmStep % 64];
+    if (leadFreq > 0) {
+      synthLeadNote(ctx, bgmMasterGain, leadFreq, t, stepDur * (chill ? 2.4 : 1.8), track.leadType);
+    }
+
+    bgmStep = (bgmStep + 1) % 64;
+    bgmTimer = setTimeout(playBgmStep, stepDur * 1000);
+  }
+
+  function updateBgmUI() {
+    const track = BGM_TRACKS[currentTrackIndex];
+    document.body.classList.toggle('is-bgm-playing', isBgmPlaying);
+    if (bgmTrackEl) bgmTrackEl.textContent = track.name;
+    if (bgmIconEl) bgmIconEl.textContent = isBgmPlaying ? '❚❚' : '▶';
+    if (bgmPlayBtn) {
+      bgmPlayBtn.setAttribute('aria-label', isBgmPlaying ? 'Pause Theme Song' : 'Play Theme Song');
+    }
+    if (subBgmBtn) {
+      subBgmBtn.setAttribute('aria-label', isBgmPlaying ? 'Pause Theme Song' : 'Play Theme Song');
+      subBgmBtn.querySelector('span').textContent = isBgmPlaying ? '♪ PAUSE BGM' : '♪ PLAY BGM';
+    }
+  }
+
+  function startBgm() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    if (!bgmMasterGain) {
+      bgmMasterGain = ctx.createGain();
+      bgmMasterGain.gain.setValueAtTime(0.65, ctx.currentTime);
+      bgmMasterGain.connect(ctx.destination);
+    }
+    isBgmPlaying = true;
+    bgmStep = 0;
+    clearTimeout(bgmTimer);
+    updateBgmUI();
+    playBgmStep();
+  }
+
+  function stopBgm() {
+    isBgmPlaying = false;
+    clearTimeout(bgmTimer);
+    bgmTimer = null;
+    updateBgmUI();
+  }
+
+  function toggleBgm() {
+    if (isBgmPlaying) {
+      stopBgm();
+      playSfx('back');
+    } else {
+      startBgm();
+      showToast(`NOW PLAYING: ${BGM_TRACKS[currentTrackIndex].name.split(' · ')[0]}`);
+    }
+  }
+
+  function nextBgmTrack() {
+    currentTrackIndex = (currentTrackIndex + 1) % BGM_TRACKS.length;
+    playSfx('confirm');
+    if (isBgmPlaying) {
+      clearTimeout(bgmTimer);
+      bgmStep = 0;
+      updateBgmUI();
+      playBgmStep();
+    } else {
+      startBgm();
+    }
+    showToast(`TRACK: ${BGM_TRACKS[currentTrackIndex].name.split(' · ')[0]}`);
+  }
+
+  function applyBgTheme(themeId) {
+    const idx = BG_THEMES.findIndex((t) => t.id === themeId);
+    currentBgThemeIdx = idx >= 0 ? idx : 0;
+    const theme = BG_THEMES[currentBgThemeIdx];
+    document.body.setAttribute('data-bg-theme', theme.id);
+    if (bgThemeBtn) bgThemeBtn.querySelector('span').textContent = theme.label;
+    try {
+      localStorage.setItem('p5_bg_theme', theme.id);
+    } catch {}
+  }
+
+  // =========================================================================
   // Boot
   // =========================================================================
   document.addEventListener('DOMContentLoaded', () => {
@@ -663,6 +1086,14 @@
     renderAboutAndContact();
     initContactValidation();
     initEvents();
+
+    // Restore saved Persona BG theme (defaults to exact Persona 5 Crimson #E60012)
+    let savedBg = 'p5';
+    try {
+      savedBg = localStorage.getItem('p5_bg_theme') || 'p5';
+    } catch {}
+    applyBgTheme(savedBg);
+    updateBgmUI();
 
     // Default initial landing state matches reference image (ABOUT highlighted white)
     setFocusedMenu('about', false);

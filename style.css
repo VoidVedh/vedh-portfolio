@@ -12,11 +12,24 @@
   --p5-surface: #111115;
   --p5-white: #FFFFFF;
   --p5-muted: #CFCFD8;
+  --px: 0px;
+  --py: 0px;
 
   --font-ransom: 'Archivo Black', 'Anton', Impact, sans-serif;
   --font-slab: 'Alfa Slab One', Georgia, serif;
   --font-display: 'Barlow Condensed', 'Anton', Impact, sans-serif;
   --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+}
+
+/* Optional Persona BG Palette Themes (Default: P5 Crimson #E60012) */
+body[data-bg-theme="p3"] {
+  --p5-red: #0066FF;
+  --p5-red-deep: #0046B8;
+}
+
+body[data-bg-theme="p4"] {
+  --p5-red: #E5A900;
+  --p5-red-deep: #B58200;
 }
 
 *, *::before, *::after {
@@ -450,6 +463,67 @@ img {
   .p5-stage[data-hover-menu="skills"]   .p5-star-main { transform: translate(505px, 420px) rotate(3deg) scale(1.03); }
   .p5-stage[data-hover-menu="about"]    .p5-star-main { transform: translate(505px, 420px) rotate(0deg) scale(1); }
   .p5-stage[data-hover-menu="contact"]  .p5-star-main { transform: translate(505px, 420px) rotate(-5deg) scale(1.04); }
+
+  /* Live Kinetic 2D Persona 5 Background Animations (Paused cleanly via body.is-bg-paused) */
+  @keyframes p5-star-bob {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%      { transform: translate(0, -10px) scale(1.06); }
+  }
+
+  @keyframes p5-shard-drift {
+    0%, 100% { transform: translate(0, 0); }
+    50%      { transform: translate(10px, -8px); }
+  }
+
+  @keyframes p5-slash-pulse {
+    0%, 100% { transform: translate(0, 0); }
+    50%      { transform: translate(-8px, 6px); }
+  }
+
+  .p5-bg-slashes {
+    animation: p5-slash-pulse 9s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .p5-bg-stars {
+    transform: translate(calc(var(--px) * 1.1), calc(var(--py) * 1.1));
+    transition: transform 0.16s ease-out;
+  }
+
+  .p5-bg-shards {
+    animation: p5-shard-drift 6.5s ease-in-out infinite;
+  }
+
+  .p5-fs-1 > use {
+    animation: p5-star-bob 5.5s ease-in-out infinite;
+  }
+
+  .p5-fs-2 > use {
+    animation: p5-star-bob 7s ease-in-out -2.2s infinite;
+  }
+
+  .p5-fs-3 > use {
+    animation: p5-star-bob 6.2s ease-in-out -4s infinite;
+  }
+
+  .p5-starburst-svg {
+    transform: translate(calc(var(--px) * -0.9), calc(var(--py) * -0.7));
+    transition: transform 0.18s ease-out;
+  }
+
+  /* Pause all kinetic background animations when user clicks PAUSE BG */
+  body.is-bg-paused .p5-bg-slashes,
+  body.is-bg-paused .p5-bg-shards,
+  body.is-bg-paused .p5-fs-1 > use,
+  body.is-bg-paused .p5-fs-2 > use,
+  body.is-bg-paused .p5-fs-3 > use {
+    animation-play-state: paused;
+  }
+
+  body.is-bg-paused .p5-bg-stars,
+  body.is-bg-paused .p5-starburst-svg {
+    transform: none;
+  }
 }
 
 .p5-portrait-picture {
@@ -516,13 +590,16 @@ img {
   }
 }
 
-/* Discreet Top-Center Micro SFX Control */
+/* Top-Center Micro HUD Controls (BG Theme, BG Motion Pause, SFX) */
 .p5-hud-micro {
   position: fixed;
   top: clamp(10px, 1.6vh, 18px);
   left: 50%;
   transform: translateX(-50%);
   z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
 .p5-hud-chip {
@@ -530,14 +607,15 @@ img {
   color: var(--p5-white);
   border: 2px solid var(--p5-white);
   box-shadow: 3px 3px 0 var(--p5-black);
-  padding: 0.22rem 0.72rem;
+  padding: 0.22rem 0.68rem;
   font-family: var(--font-display);
   font-weight: 800;
   font-style: italic;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   letter-spacing: 0.08em;
+  white-space: nowrap;
   transform: skewX(-12deg);
-  opacity: 0.82;
+  opacity: 0.9;
   transition: opacity 0.12s linear, background-color 0.12s linear, color 0.12s linear;
 }
 
@@ -551,6 +629,138 @@ img {
   opacity: 1;
   background: var(--p5-white);
   color: var(--p5-black);
+}
+
+/* ==========================================================================
+   BOTTOM PERSONA 5 THEME SONG DECK (Acid-Jazz BGM Player)
+   ========================================================================== */
+.p5-bgm-deck {
+  position: fixed;
+  bottom: clamp(14px, 2.2vh, 24px);
+  left: clamp(148px, 12.2vw, 188px);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--p5-black);
+  color: var(--p5-white);
+  border: 3px solid var(--p5-white);
+  box-shadow: 6px 6px 0 var(--p5-black);
+  padding: 0.36rem 0.6rem 0.36rem 0.45rem;
+  transform: skewX(-10deg);
+}
+
+.p5-bgm-deck > * {
+  transform: skewX(10deg);
+}
+
+.p5-bgm-play-btn {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--p5-red);
+  color: var(--p5-white);
+  border: 2px solid var(--p5-white);
+  font-size: 0.92rem;
+  line-height: 1;
+  transition: background-color 0.1s linear, color 0.1s linear;
+}
+
+body.is-bgm-playing .p5-bgm-play-btn {
+  background: var(--p5-white);
+  color: var(--p5-black);
+}
+
+.p5-bgm-play-btn:hover,
+.p5-bgm-play-btn:focus-visible {
+  background: var(--p5-white);
+  color: var(--p5-black);
+}
+
+.p5-bgm-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  min-width: 158px;
+}
+
+.p5-bgm-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--p5-red);
+}
+
+.p5-bgm-track {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 0.98rem;
+  letter-spacing: 0.04em;
+  color: var(--p5-white);
+  white-space: nowrap;
+}
+
+/* Equalizer Bars */
+.p5-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+.p5-eq-bar {
+  width: 3px;
+  height: 4px;
+  background: var(--p5-white);
+  transform-origin: bottom center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes p5-eq-bounce {
+    0%, 100% { transform: scaleY(0.35); }
+    50%      { transform: scaleY(1); }
+  }
+  body.is-bgm-playing .p5-eq-bar {
+    height: 11px;
+    background: var(--p5-red);
+    animation: p5-eq-bounce 0.48s steps(3, end) infinite;
+  }
+  body.is-bgm-playing .p5-eq-bar:nth-child(2) { animation-delay: 0.12s; }
+  body.is-bgm-playing .p5-eq-bar:nth-child(3) { animation-delay: 0.24s; }
+  body.is-bgm-playing .p5-eq-bar:nth-child(4) { animation-delay: 0.36s; }
+}
+
+body.is-bgm-playing .p5-eq-bar {
+  background: var(--p5-red);
+}
+
+.p5-bgm-next-btn {
+  background: #1B1B22;
+  color: var(--p5-white);
+  border: 2px solid var(--p5-white);
+  padding: 0.28rem 0.55rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transition: background-color 0.1s linear, color 0.1s linear;
+}
+
+.p5-bgm-next-btn:hover,
+.p5-bgm-next-btn:focus-visible {
+  background: var(--p5-red);
+  color: var(--p5-white);
 }
 
 /* ==========================================================================
@@ -594,11 +804,32 @@ dialog::backdrop {
   z-index: 0;
   pointer-events: none;
   background-color: var(--p5-black);
-  background-image:
-    linear-gradient(-19deg, var(--p5-red) 0%, var(--p5-red) 28%, transparent 28.1%),
-    linear-gradient(161deg, var(--p5-red) 0%, var(--p5-red) 15%, transparent 15.1%),
-    radial-gradient(#1F1F26 2px, transparent 2px);
-  background-size: 100% 100%, 100% 100%, 16px 16px;
+}
+
+.p5-panel-bg-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.p5-topbar-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.p5-sub-bgm-btn {
+  padding: 0.42rem 0.85rem;
+  font-size: 0.95rem;
+  opacity: 1;
+  box-shadow: 4px 4px 0 var(--p5-red);
+}
+
+body.is-bgm-playing .p5-sub-bgm-btn {
+  background: var(--p5-red);
+  color: var(--p5-white);
+  box-shadow: 4px 4px 0 var(--p5-white);
 }
 
 .p5-panel-shell {
@@ -1650,9 +1881,38 @@ dialog::backdrop {
   .p5-contact-layout {
     grid-template-columns: 1fr;
   }
+
+  .p5-bgm-deck {
+    left: 50%;
+    transform: translateX(-50%) skewX(-10deg);
+    bottom: 12px;
+    padding: 0.28rem 0.45rem;
+    gap: 0.45rem;
+  }
+
+  .p5-bgm-meta {
+    min-width: 118px;
+  }
+
+  .p5-bgm-track {
+    font-size: 0.82rem;
+  }
 }
 
 @media (max-width: 560px) {
+  .p5-hud-micro {
+    gap: 0.3rem;
+  }
+  .p5-hud-chip {
+    padding: 0.18rem 0.45rem;
+    font-size: 0.72rem;
+  }
+  .p5-bgm-deck {
+    bottom: 10px;
+  }
+  .p5-bgm-next-btn {
+    display: none;
+  }
   .p5-menu-grid {
     grid-template-columns: minmax(0, 1fr);
     padding-top: 3.5rem;
