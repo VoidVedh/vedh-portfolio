@@ -18,6 +18,7 @@ const PORTFOLIO_PROFILES = {
     realPhoto: "assets/profile/vedh.jpg",
     location: "Ghansoli, Navi Mumbai, India",
     email: "vedh1440@gmail.com",
+    resumeUrl: "assets/resume.pdf",
     roleTitle: "COMPUTER ENGINEER",
     statusBadge: "Open to internships",
     socials: [
@@ -28,9 +29,9 @@ const PORTFOLIO_PROFILES = {
     intro: {
       headline: "Intro",
       paragraphs: [
-        "I'm a first-year B.Tech Computer Science & Engineering student at ITM Kharghar. Before that, I completed a Diploma in Computer Engineering at VPM Polytechnic, Thane (MSBTE), where I built my foundation in programming, data structures, and computer networks.",
-        "My main interests are cybersecurity and data science. I spend most of my time learning Linux, networking, and cloud fundamentals — setting up lab environments in WSL, inspecting traffic with Wireshark, and running discovery scans with Nmap to understand how systems actually talk to each other.",
-        "On the building side, I build web apps with React and JavaScript — including client work like a live sports event platform for a friend's startup — and I explore cloud fundamentals like AWS, Terraform, and Docker through my coursework practicals. I'm looking for an internship where I can learn from an experienced engineering team and contribute to real work."
+        "I'm a third-year B.Tech Computer Science & Engineering student at ITM Kharghar (Direct Second Year entry). Before that, I completed a Diploma in Computer Engineering at VPM Polytechnic, Thane (MSBTE), where I built my foundation in programming, data structures, and computer networks — and won 1st Prize at the Internal Smart India Hackathon 2024.",
+        "My main interests are full-stack web engineering, cybersecurity, and cloud infrastructure. I enjoy building practical security tools like deterministic QR/URL phishing scanners in Python, shipping full-stack apps with React, Firebase, and Supabase, and working with Linux, AWS, and Docker.",
+        "Right now I'm building AIUI (an autonomous UI-to-code engineering agent in TypeScript) alongside my coursework, and I'm looking for a software engineering, web, cloud, or cybersecurity internship where I can contribute to real production systems."
       ]
     },
     quotes: [
@@ -194,20 +195,16 @@ const PORTFOLIO_PROFILES = {
     ],
     skills: [
       {
-        title: "Programming",
-        items: ["C++", "Java (Core)", "SQL (Basic)", "Python"]
+        title: "Languages & Web",
+        items: ["JavaScript", "TypeScript", "Python", "C++", "Java (Core)", "SQL", "HTML5", "CSS3", "React.js", "Vite", "Flask"]
       },
       {
-        title: "Web Development",
-        items: ["HTML5", "CSS3", "JavaScript", "React.js", "MERN Stack (Learning)"]
+        title: "Backend, Cloud & DevOps",
+        items: ["Firebase", "Supabase", "AWS (SQS, SNS, Fundamentals)", "Docker", "Docker Compose", "Redis", "Git", "GitHub"]
       },
       {
-        title: "Cybersecurity",
-        items: ["Linux Fundamentals", "Wireshark (Basic)", "Nmap (Basic)", "WSL"]
-      },
-      {
-        title: "Cloud & Tools",
-        items: ["AWS Fundamentals (Learning)", "Git", "GitHub", "VS Code", "Docker", "Terraform"]
+        title: "Cybersecurity & Testing",
+        items: ["Linux Fundamentals", "WSL", "Wireshark (Basic)", "Nmap (Basic)", "URL/QR Phishing Analysis", "Playwright", "Vitest", "pytest"]
       },
       {
         title: "Languages",
@@ -228,9 +225,9 @@ const PORTFOLIO_PROFILES = {
     education: [
       {
         degree: "B.Tech in Computer Science & Engineering",
-        institution: "ITM, Kharghar",
-        period: "2025 – Expected 2029",
-        notes: "Currently pursuing. CGPA: awaiting results."
+        institution: "ITM, Kharghar (Direct Second Year Entry)",
+        period: "2025 – Expected 2028",
+        notes: "Currently pursuing (Third Year)."
       },
       {
         degree: "Diploma in Computer Engineering",
