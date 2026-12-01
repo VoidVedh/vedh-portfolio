@@ -472,7 +472,12 @@
               </div>
 
               <div class="p5-dossier-box">
-                <h2 class="p5-col-banner p5-col-banner-white">EDUCATION</h2>
+                <h2 class="p5-col-banner p5-col-banner-white">ACHIEVEMENTS &amp; CERTIFICATES</h2>
+                <div class="p5-cert-list" id="p5-cert-list"></div>
+              </div>
+
+              <div class="p5-dossier-box">
+                <h2 class="p5-col-banner">EDUCATION</h2>
                 <div class="p5-edu-list" id="p5-edu-list"></div>
               </div>
 
@@ -578,6 +583,31 @@
         </section>
 
       </div>
+    </div>
+  </dialog>
+
+  <!-- Full-Resolution Certificate Lightbox (<dialog>) -->
+  <dialog id="p5-cert-lightbox" class="p5-cert-dialog" closedby="any" aria-labelledby="p5-cert-lightbox-title">
+    <div class="p5-cert-modal-inner">
+      <div class="p5-cert-modal-bar">
+        <h1 id="p5-cert-lightbox-title" class="p5-cert-modal-title" tabindex="-1">CERTIFICATE</h1>
+        <div class="p5-cert-modal-actions">
+          <a id="p5-cert-open-raw" class="p5-hud-chip" href="assets/certificates/sih-2024-winner.jpg" target="_blank" rel="noopener noreferrer">
+            <span>OPEN FULL IMAGE ↗</span>
+          </a>
+          <button type="button" class="p5-back-btn p5-cert-close-btn" id="p5-cert-close-btn" autofocus>
+            <span class="p5-keycap">ESC</span>
+            <span>CLOSE</span>
+          </button>
+        </div>
+      </div>
+      <div class="p5-cert-modal-frame">
+        <picture>
+          <source id="p5-cert-lightbox-webp" srcset="assets/certificates/sih-2024-winner.webp" type="image/webp">
+          <img id="p5-cert-lightbox-img" src="assets/certificates/sih-2024-winner.jpg" alt="1st Winner of Internal Smart India Hackathon 2024 Certificate" width="1600" height="1131" loading="lazy">
+        </picture>
+      </div>
+      <p class="p5-cert-modal-meta" id="p5-cert-lightbox-meta"></p>
     </div>
   </dialog>
 

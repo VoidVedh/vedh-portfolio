@@ -47,6 +47,14 @@
   const confidantLocEl = document.getElementById('p5-confidant-loc');
   const aboutSocialsEl = document.getElementById('p5-about-socials');
   const introCopyEl = document.getElementById('p5-intro-copy');
+  const certListEl = document.getElementById('p5-cert-list');
+  const certLightbox = document.getElementById('p5-cert-lightbox');
+  const certLightboxTitle = document.getElementById('p5-cert-lightbox-title');
+  const certLightboxWebp = document.getElementById('p5-cert-lightbox-webp');
+  const certLightboxImg = document.getElementById('p5-cert-lightbox-img');
+  const certLightboxMeta = document.getElementById('p5-cert-lightbox-meta');
+  const certOpenRaw = document.getElementById('p5-cert-open-raw');
+  const certCloseBtn = document.getElementById('p5-cert-close-btn');
   const eduListEl = document.getElementById('p5-edu-list');
   const quotesRowEl = document.getElementById('p5-quotes-row');
   const contactEmailEl = document.getElementById('p5-contact-email');
@@ -177,13 +185,34 @@
       : profile.projects.filter((p) => p.category === filter);
 
     projectsGrid.innerHTML = list.map((p) => {
-      const linksHtml = p.links && p.links.length
-        ? p.links.map((l) => `
+      const linkParts = [];
+      if (p.links && p.links.length) {
+        p.links.forEach((l) => {
+          linkParts.push(`
             <a href="${esc(l.url)}" class="p5-card-link" target="_blank" rel="noopener noreferrer">
               <span>${esc(l.label)}</span>
               <span aria-hidden="true">↗</span>
             </a>
-          `).join('')
+          `);
+        });
+      }
+      if (p.certificate) {
+        linkParts.push(`
+          <button
+            type="button"
+            class="p5-card-link p5-cert-trigger"
+            data-cert-title="${esc(p.certificate.title)}"
+            data-cert-meta="${esc(`${p.certificate.issuer} · ${p.certificate.date}`)}"
+            data-cert-webp="${esc(p.certificate.webp)}"
+            data-cert-jpg="${esc(p.certificate.jpg)}"
+          >
+            <span>VIEW CERTIFICATE</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        `);
+      }
+      const linksHtml = linkParts.length
+        ? linkParts.join('')
         : '<span class="p5-card-no-link">ACADEMIC / LAB ARCHIVE</span>';
 
       return `
@@ -264,6 +293,36 @@
       introCopyEl.innerHTML = profile.intro.paragraphs
         .map((p) => `<p>${esc(p)}</p>`)
         .join('');
+    }
+
+    if (certListEl && profile.achievements) {
+      certListEl.innerHTML = profile.achievements.map((ach) => `
+        <article class="p5-cert-card">
+          <button
+            type="button"
+            class="p5-cert-thumb-btn p5-cert-trigger"
+            data-cert-title="${esc(ach.title)}"
+            data-cert-meta="${esc(`${ach.issuer} · ${ach.date}`)}"
+            data-cert-webp="${esc(ach.webp)}"
+            data-cert-jpg="${esc(ach.jpg)}"
+            aria-label="Inspect full-size certificate: ${esc(ach.title)}"
+          >
+            <picture>
+              <source srcset="${esc(ach.webp)}" type="image/webp">
+              <img src="${esc(ach.jpg)}" alt="${esc(ach.title)} Certificate" width="1600" height="1131" loading="lazy">
+            </picture>
+            <span class="p5-cert-zoom-tag">VIEW FULL SCAN ↗</span>
+          </button>
+          <div class="p5-cert-info">
+            <div class="p5-edu-head">
+              <h3 class="p5-edu-degree">${esc(ach.title)}</h3>
+              <span class="p5-edu-period">${esc(ach.date)}</span>
+            </div>
+            <div class="p5-edu-school">${esc(ach.issuer)}</div>
+            <p class="p5-edu-notes">${esc(ach.summary)}</p>
+          </div>
+        </article>
+      `).join('');
     }
 
     if (eduListEl) {
@@ -633,6 +692,51 @@
           showToast('EMAIL COPIED TO CLIPBOARD');
         } catch {
           showToast(profile.email);
+        }
+      });
+    }
+
+    // Certificate Lightbox (Delegated across Projects & About)
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('.p5-cert-trigger');
+      if (!trigger || !certLightbox) return;
+      playSfx('confirm');
+      const title = trigger.dataset.certTitle || 'CERTIFICATE';
+      const meta = trigger.dataset.certMeta || '';
+      const webp = trigger.dataset.certWebp || '';
+      const jpg = trigger.dataset.certJpg || '';
+      if (certLightboxTitle) certLightboxTitle.textContent = title.toUpperCase();
+      if (certLightboxMeta) certLightboxMeta.textContent = meta;
+      if (certLightboxWebp) certLightboxWebp.setAttribute('srcset', webp);
+      if (certLightboxImg) {
+        certLightboxImg.src = jpg;
+        certLightboxImg.alt = `${title} Certificate`;
+      }
+      if (certOpenRaw) certOpenRaw.href = jpg;
+      if (!certLightbox.open) certLightbox.showModal();
+    });
+
+    if (certCloseBtn && certLightbox) {
+      certCloseBtn.addEventListener('click', () => {
+        playSfx('back');
+        certLightbox.close();
+      });
+    }
+
+    // Progressive enhancement light-dismiss fallback for browsers without closedby="any"
+    if (certLightbox && !('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutside = (e, dlg) => {
+        const r = dlg.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      certLightbox.addEventListener('pointerdown', (e) => {
+        pressedOutside = isOutside(e, certLightbox);
+      });
+      certLightbox.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutside(e, certLightbox)) {
+          playSfx('back');
+          certLightbox.close();
         }
       });
     }

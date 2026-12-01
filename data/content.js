@@ -122,16 +122,23 @@ const PORTFOLIO_PROFILES = {
       {
         id: "right-raise-sih",
         title: "Right Raise — Faculty Career Advancement",
-        role: "Team Right Raise · SIH 2024",
+        role: "Team Right Raise · SIH 2024 (PS 1613)",
         category: "web",
-        badge: "SIH 2024 · PS 1613",
-        description: "Smart India Hackathon 2024 (Smart Education, Problem Statement 1613) software solution concept for automating merit-based career advancement evaluations for higher education faculty.",
+        badge: "1st Winner · Internal SIH",
+        description: "1st Place winner at Internal Smart India Hackathon 2024 (VPM's Polytechnic, Thane — IIC, Sept 2024). Problem Statement 1613 (Smart Education): automated merit-based career advancement evaluation platform for higher education faculty.",
         highlights: [
+          "Awarded 1st Winner of Internal Smart India Hackathon 2024 (Institution's Innovation Council, VPM's Polytechnic Thane)",
           "Full-stack architecture designed with React.js, Node.js, Express.js, WebSockets, and MongoDB",
-          "Automated document parsing and objective evaluation pipeline using Python, OCR, PyPDF2, TensorFlow, and Hugging Face Transformers",
-          "Addressed scattered faculty records, administrative delays, and evaluation subjectivity with standardized criteria"
+          "Automated document parsing and objective evaluation pipeline using Python, OCR, PyPDF2, TensorFlow, and Hugging Face Transformers"
         ],
         tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Python", "OCR / NLP"],
+        certificate: {
+          title: "1st Winner — Internal Smart India Hackathon 2024",
+          issuer: "VPM's Polytechnic, Thane · Institution's Innovation Council (IIC)",
+          date: "19 Sept 2024",
+          webp: "assets/certificates/sih-2024-winner.webp",
+          jpg: "assets/certificates/sih-2024-winner.jpg"
+        },
         links: []
       },
       {
@@ -205,6 +212,17 @@ const PORTFOLIO_PROFILES = {
       {
         title: "Languages",
         items: ["English", "Hindi", "Marathi"]
+      }
+    ],
+    achievements: [
+      {
+        id: "sih-2024-internal",
+        title: "1st Winner — Internal Smart India Hackathon 2024",
+        issuer: "VPM's Polytechnic, Thane · Institution's Innovation Council (IIC)",
+        date: "19 Sept 2024",
+        summary: "Awarded 1st Place with Team Right Raise for Problem Statement 1613 (Smart Education — Automated System for Career Advancements of Faculty in Higher Education).",
+        webp: "assets/certificates/sih-2024-winner.webp",
+        jpg: "assets/certificates/sih-2024-winner.jpg"
       }
     ],
     education: [
