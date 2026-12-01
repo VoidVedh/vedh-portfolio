@@ -187,11 +187,11 @@
         : '<span class="p5-card-no-link">ACADEMIC / LAB ARCHIVE</span>';
 
       return `
-        <article class="p5-project-card">
+        <article class="p5-project-card${p.ongoing ? ' is-ongoing-card' : ''}">
           <div>
             <div class="p5-card-badges">
               <span class="p5-role-tag">${esc(p.role)}</span>
-              <span class="p5-status-tag">${esc(p.badge)}</span>
+              <span class="p5-status-tag${p.ongoing ? ' is-ongoing' : ''}">${esc(p.badge)}</span>
             </div>
             <h2 class="p5-project-title">${esc(p.title)}</h2>
             <p class="p5-project-desc">${esc(p.description)}</p>

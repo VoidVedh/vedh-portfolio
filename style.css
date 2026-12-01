@@ -1108,6 +1108,18 @@ body.is-bgm-playing .p5-sub-bgm-btn {
   transform: skewX(-10deg);
 }
 
+.p5-status-tag.is-ongoing {
+  background: var(--p5-black);
+  color: var(--p5-white);
+  border: 2px solid var(--p5-red);
+  box-shadow: 3px 3px 0 var(--p5-red);
+}
+
+.p5-project-card.is-ongoing-card {
+  border-color: var(--p5-red);
+  box-shadow: 8px 8px 0 var(--p5-white);
+}
+
 .p5-project-title {
   font-family: var(--font-display);
   font-weight: 900;

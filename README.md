@@ -11,7 +11,7 @@ Live on Vercel: [https://vedh-portfolio.vercel.app/](https://vedh-portfolio.verc
 - **Full-Bleed 2D Game Menu Screen**: High-contrast crimson red (`#E60012`), pitch-black diagonal slashes, comic halftone dot wedges, angular white speed shards, overlapping starbursts, ransom-note `VEDH` cutout typography, angled `PROJECTS / SKILLS / ABOUT / CONTACT` menu banners, and corner `CONFIDANT` / `PHANTOM` badges.
 - **Interactive Persona 5 Sub-Screens**: Native `<dialog>` modal sub-screens with View Transitions API slash cuts, keyboard navigation (`ArrowUp`/`ArrowDown`/`Enter`/`Esc`), and hash routing (`#projects`, `#skills`, `#about`, `#contact`).
 - **Verified Portfolio Content**:
-  - **Projects**: SportXtreme Events Platform, Right Raise (SIH 2024 · PS 1613), Networks & Environment Lab, TwinCore, FacilityOps, HaulTrack, Marketing Campaign Response Prediction, and C++ DSA.
+  - **Projects**: ChatApp (Live), AIUI (Ongoing), Quishing & URL Risk Scanner, SportXtreme Events Platform (Live Startup), Right Raise (SIH 2024 · PS 1613), Amazon SQS & SNS Architecture, Docker Compose Multi-Container Stack, and C++ DSA.
   - **Skills**: Programming, Web Development, Cybersecurity, Cloud & Tools, Languages, and Currently Learning tracks.
   - **About (Confidant Dossier)**: Bio, Education timeline, Guiding Lines, and a P5 Art / Real Photo toggle.
   - **Contact (Calling Card)**: One-click email copy and accessible contact form with deferred `:user-invalid` validation.

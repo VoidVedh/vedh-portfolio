@@ -59,6 +59,59 @@ const PORTFOLIO_PROFILES = {
     },
     projects: [
       {
+        id: "chatapp",
+        title: "ChatApp — Real-Time Messaging Platform",
+        role: "Full-Stack Project",
+        category: "web",
+        badge: "Live",
+        description: "A full-stack real-time messaging web application built with React, Vite, and Firebase (Auth, Firestore, Realtime Database, and Cloud Storage) with an editorial newspaper light/dark interface.",
+        highlights: [
+          "Firebase Auth with email/password, Google Sign-In, email verification, and atomic unique username reservation via transactions",
+          "Separated private accounts and public profiles, deterministic 1-to-1 DM IDs, group RBAC (owner/admin/member), and deny-by-default Firestore & Storage security rules",
+          "Low-latency online/away/DND presence (with onDisconnect tracking), typing indicators, plus Vitest rules tests and Playwright E2E checks"
+        ],
+        tech: ["React", "Vite", "Firebase", "Firestore Rules", "Playwright"],
+        links: [
+          { label: "Live Site", url: "https://chatapp-six-lyart.vercel.app/" },
+          { label: "GitHub", url: "https://github.com/VoidVedh/chatapp" }
+        ]
+      },
+      {
+        id: "aiui",
+        title: "AIUI — Autonomous UI-to-Code Agent",
+        role: "Ongoing Project",
+        category: "ai",
+        badge: "Ongoing",
+        ongoing: true,
+        description: "An ongoing engineering agent that inspects UI screenshots or Figma designs, extracts their design language into a canonical UI Intermediate Representation (UI IR), generates frontend code, and visually self-corrects it.",
+        highlights: [
+          "Decoupled perception-to-code architecture using a unified UI IR, DesignTokenEngine, and ComponentPlanner",
+          "Multi-target code synthesis (React, Vanilla JS, Flutter) paired with AST code validation and auto-healing",
+          "Iterative verification loop rendering generated builds inside an isolated Playwright sandbox"
+        ],
+        tech: ["TypeScript", "React 19", "Vite 6", "Playwright", "Vitest"],
+        links: [
+          { label: "GitHub", url: "https://github.com/VoidVedh/AIUI" }
+        ]
+      },
+      {
+        id: "quishing-scanner",
+        title: "Quishing (QR Code) & URL Risk Scanner",
+        role: "Cybersecurity Tool",
+        category: "security",
+        badge: "Python CLI",
+        description: "A deterministic, rule-based and heuristic Python CLI and library for detecting QR-code phishing (quishing) and malicious URLs with zero AI/ML dependencies.",
+        highlights: [
+          "Deterministic local QR decoding via zxing-cpp and Pillow with RGBA, EXIF, low-contrast, and inverted image handling",
+          "Offline URL analysis (tldextract) catching punycode/Unicode homographs, confusable skeletons, Damerau-Levenshtein typosquatting, combosquatting, and raw/obfuscated IP hosts",
+          "Bounded stream=True HTTP redirect chain inspection tracking cross-domain hops, loops, and HTTPS downgrades, backed by a pytest suite"
+        ],
+        tech: ["Python", "ZXing-C++", "tldextract", "Security Heuristics", "pytest"],
+        links: [
+          { label: "GitHub", url: "https://github.com/VoidVedh/quishing-url-risk-scanner" }
+        ]
+      },
+      {
         id: "sportxtreme",
         title: "SportXtreme Events Platform",
         role: "Client / Startup",
@@ -92,93 +145,44 @@ const PORTFOLIO_PROFILES = {
         links: []
       },
       {
-        id: "networks-lab",
-        title: "Networks & Environment Lab",
-        role: "Academic Study",
-        category: "security",
-        badge: "Lab Work",
-        description: "Hands-on network fundamentals work done inside Windows Subsystem for Linux to understand how hosts, ports, and protocols behave at the packet level.",
-        highlights: [
-          "Configured basic network test environments in WSL",
-          "Ran host and port discovery with Nmap",
-          "Captured and inspected HTTP and TCP traffic in Wireshark"
-        ],
-        tech: ["Linux", "WSL", "Nmap", "Wireshark", "TCP/IP"],
-        links: []
-      },
-      {
-        id: "twincore",
-        title: "TwinCore — Cloud DevOps Platform",
-        role: "College Practical",
+        id: "aws-sqs-sns",
+        title: "Amazon SQS & SNS Order Architecture",
+        role: "AWS College Project",
         category: "cloud",
-        badge: "IaC",
-        description: "A college practical that deploys a small telemetry dashboard and a Flask analytics API on AWS, covering the full path from infrastructure code to a running Kubernetes workload.",
+        badge: "Case Study 15",
+        description: "B.Tech CSE AWS case study designing decoupled order processing and customer notifications for an e-commerce application using Amazon SQS and Amazon SNS.",
         highlights: [
-          "Terraform provisions the VPC, subnets, security groups, and an EC2 instance",
-          "Dashboard and Flask API containerized with Docker and run on K3s",
-          "Jenkins pipeline builds images and rolls out updates to the cluster"
+          "Contrasted point-to-point pull message queues (Amazon SQS) against publish-subscribe push notification topics (Amazon SNS)",
+          "Architected OrderProcessingQueue for durable order buffering alongside OrderNotifications for real-time customer alerts",
+          "Documented end-to-end architecture diagrams, evidence screenshots, and formal practical report"
         ],
-        tech: ["AWS", "Terraform", "Docker", "K3s", "Jenkins", "Flask"],
+        tech: ["AWS", "Amazon SQS", "Amazon SNS", "Cloud Architecture"],
         links: [
-          { label: "GitHub", url: "https://github.com/VoidVedh/twincore" }
+          { label: "GitHub", url: "https://github.com/VoidVedh/AWS-internal-project" }
         ]
       },
       {
-        id: "facilityops",
-        title: "FacilityOps — Building Operations App",
-        role: "College Practical",
+        id: "devops-compose",
+        title: "Docker Compose Multi-Container Stack",
+        role: "DevOps Practical",
         category: "cloud",
-        badge: "Full Stack",
-        description: "A college practical: a facility management web app with a React frontend and FastAPI backend, designed for deployment on AWS with infrastructure defined in Terraform.",
+        badge: "Case Study 10",
+        description: "DevOps college practical managing a multi-container Python Flask web server and Redis data store visit-counter application via a single reproducible compose.yaml.",
         highlights: [
-          "React + TypeScript frontend, FastAPI + SQLAlchemy backend with JWT auth",
-          "Designed around MySQL on RDS and S3 for document storage",
-          "Nginx reverse proxy and Docker containers for each service"
+          "Containerized Python Flask web service connected to official redis:7-alpine over an isolated private Docker network",
+          "Configured service-name discovery, ports, environment variables, health checks, and persistent storage declaratively",
+          "Single-command lifecycle management (docker compose up / down) across dev and lab machines"
         ],
-        tech: ["React", "TypeScript", "FastAPI", "MySQL", "Terraform", "AWS"],
+        tech: ["Docker", "Docker Compose", "Python", "Flask", "Redis"],
         links: [
-          { label: "GitHub", url: "https://github.com/VoidVedh/FacilityOps" }
-        ]
-      },
-      {
-        id: "haultrack",
-        title: "HaulTrack — Fleet Telematics Case Study",
-        role: "College Practical (SEPM)",
-        category: "web",
-        badge: "Case Study",
-        description: "A Software Engineering & Project Management (SEPM) practical designing a fleet telematics and driver-safety system for a hypothetical 1,800-truck logistics company, balancing the needs of managers, drivers, and insurers.",
-        highlights: [
-          "Requirements and stakeholder analysis for three competing groups",
-          "Interactive web demo hosted on GitHub Pages"
-        ],
-        tech: ["HTML", "CSS", "JavaScript", "Software Engineering"],
-        links: [
-          { label: "Demo", url: "https://voidvedh.github.io/HaulTrack/" },
-          { label: "GitHub", url: "https://github.com/VoidVedh/HaulTrack" }
-        ]
-      },
-      {
-        id: "ml-campaign",
-        title: "Marketing Campaign Response Prediction",
-        role: "College Practical (ML)",
-        category: "ml",
-        badge: "Machine Learning",
-        description: "A machine learning college practical predicting which customers respond to a marketing campaign, using the public Kaggle Customer Personality Analysis dataset.",
-        highlights: [
-          "Feature engineering and classification models with scikit-learn",
-          "Threshold tuning to compare precision/recall trade-offs",
-          "Notebook analysis plus a small Streamlit interface"
-        ],
-        tech: ["Python", "scikit-learn", "Pandas", "Streamlit"],
-        links: [
-          { label: "GitHub", url: "https://github.com/VoidVedh/CollegeML_MarketingCampaignResponse" }
+          { label: "GitHub", url: "https://github.com/VoidVedh/DEVOPS_Internal" }
         ]
       },
       {
         id: "cpp-dsa",
         title: "C++ Data Structures & Algorithms",
         role: "Self-Study",
-        category: "ml",
+        category: "ai",
         badge: "Learning",
         description: "My running repository for learning data structures and algorithms in C++ from scratch — core concepts, common patterns, and practice problems.",
         highlights: [
